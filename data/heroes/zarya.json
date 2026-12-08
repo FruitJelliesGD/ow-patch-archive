@@ -7,6 +7,101 @@
  "role": "tank",
  "timeline": [
   {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "spotter",
+   "perk_en": "Spotter",
+   "perk_cn": null,
+   "status": "changed",
+   "lines_en": [
+    "Movement speed bonus reduced from 20% to 15%"
+   ],
+   "lines_cn": []
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "energy",
+   "ability_en": "Energy",
+   "ability_cn": "能量转换",
+   "text_en": "Degeneration rate increased from 2 to 2.25 energy per second.",
+   "text_cn": null,
+   "before": 2.0,
+   "after": 2.25,
+   "by": 0.25,
+   "by_pct": null,
+   "metric": "degeneration rate",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "spotter",
+   "perk_en": "Spotter",
+   "perk_cn": null,
+   "status": "changed",
+   "lines_en": [
+    "Movement speed bonus reduced from 20% to 15%."
+   ],
+   "lines_cn": []
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base health reduced from 225 to 200.",
+   "text_cn": null,
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "base health",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base shield health reduced from 225 to 200.",
+   "text_cn": null,
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "base shield health",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-09-09-1",
    "date": "2026-09-09",
    "site": "cn",
@@ -3504,6 +3599,28 @@
   }
  ],
  "values": {
+  "energy:degeneration rate": [
+   {
+    "date": "2025-03-25",
+    "value": 2.5
+   },
+   {
+    "date": "2026-12-08",
+    "value": 2.25
+   }
+  ],
+  "attr:health:base health": [
+   {
+    "date": "2026-12-08",
+    "value": 200.0
+   }
+  ],
+  "attr:health:base shield health": [
+   {
+    "date": "2026-12-08",
+    "value": 200.0
+   }
+  ],
   "particle-barrier:cooldown": [
    {
     "date": "2022-11-17",
@@ -3542,12 +3659,6 @@
    {
     "date": "2026-02-11",
     "value": 20.0
-   }
-  ],
-  "energy:degeneration rate": [
-   {
-    "date": "2025-03-25",
-    "value": 2.5
    }
   ],
   "particle-cannon:secondary fire minimum damage": [

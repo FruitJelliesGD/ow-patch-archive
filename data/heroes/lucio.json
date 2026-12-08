@@ -7,6 +7,67 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "sonic-amplifier",
+   "ability_en": "Sonic Amplifier",
+   "ability_cn": "音速扩音器",
+   "text_en": "Damage per projectile reduced from 22 to 20.",
+   "text_cn": null,
+   "before": 22.0,
+   "after": 20.0,
+   "by": -2.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "crossfade",
+   "ability_en": "Crossfade",
+   "ability_cn": "切歌",
+   "text_en": "Healing reduced from 18 to 15.",
+   "text_cn": null,
+   "before": 18.0,
+   "after": 15.0,
+   "by": -3.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base health reduced from 225 to 200.",
+   "text_cn": null,
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "base health",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-10-07-1",
    "date": "2026-10-07",
    "site": "cn",
@@ -5056,6 +5117,44 @@
   }
  ],
  "values": {
+  "sonic-amplifier:damage": [
+   {
+    "date": "2024-04-16",
+    "value": 18.0
+   },
+   {
+    "date": "2026-07-14",
+    "value": 22.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 20.0
+   }
+  ],
+  "crossfade:healing": [
+   {
+    "date": "2026-04-14",
+    "value": 18.0
+   },
+   {
+    "date": "2026-04-15",
+    "value": 18.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 15.0
+   }
+  ],
+  "attr:health:base health": [
+   {
+    "date": "2024-08-20",
+    "value": 225.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 200.0
+   }
+  ],
   "sound-barrier:duration": [
    {
     "date": "2026-05-12",
@@ -5080,16 +5179,6 @@
     "value": 22.0
    }
   ],
-  "sonic-amplifier:damage": [
-   {
-    "date": "2024-04-16",
-    "value": 18.0
-   },
-   {
-    "date": "2026-07-14",
-    "value": 22.0
-   }
-  ],
   "sound-barrier:提供的过量生命值": [
    {
     "date": "2026-05-13",
@@ -5100,16 +5189,6 @@
    {
     "date": "2026-05-12",
     "value": 625.0
-   }
-  ],
-  "crossfade:healing": [
-   {
-    "date": "2026-04-14",
-    "value": 18.0
-   },
-   {
-    "date": "2026-04-15",
-    "value": 18.0
    }
   ],
   "attr:health:base healing": [
@@ -5126,12 +5205,6 @@
    {
     "date": "2025-05-01",
     "value": 50.0
-   }
-  ],
-  "attr:health:base health": [
-   {
-    "date": "2024-08-20",
-    "value": 225.0
    }
   ],
   "soundwave:damage": [

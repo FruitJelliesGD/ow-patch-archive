@@ -7,6 +7,86 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "orb-of-destruction",
+   "ability_en": "Orb of Destruction",
+   "ability_cn": "灭",
+   "text_en": "Damage reduced from 50 to 45.",
+   "text_cn": null,
+   "before": 50.0,
+   "after": 45.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "transcendence",
+   "ability_en": "Transcendence",
+   "ability_cn": null,
+   "text_en": "Healing reduced from 400 to 300.",
+   "text_cn": null,
+   "before": 400.0,
+   "after": 300.0,
+   "by": -100.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base health reduced from 75 to 50.",
+   "text_cn": null,
+   "before": 75.0,
+   "after": 50.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "base health",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base shield health reduced from 175 to 150.",
+   "text_cn": null,
+   "before": 175.0,
+   "after": 150.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "base shield health",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-10-07-1",
    "date": "2026-10-07",
    "site": "cn",
@@ -5816,6 +5896,50 @@
   }
  ],
  "values": {
+  "orb-of-destruction:damage": [
+   {
+    "date": "2016-09-02",
+    "value": 46.0
+   },
+   {
+    "date": "2019-03-19",
+    "value": 48.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 45.0
+   }
+  ],
+  "transcendence:healing": [
+   {
+    "date": "2016-07-19",
+    "value": 300.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 300.0
+   }
+  ],
+  "attr:health:base health": [
+   {
+    "date": "2023-10-31",
+    "value": 75.0
+   },
+   {
+    "date": "2024-02-20",
+    "value": 75.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 50.0
+   }
+  ],
+  "attr:health:base shield health": [
+   {
+    "date": "2026-12-08",
+    "value": 150.0
+   }
+  ],
   "harmony-orb:视野超时时间": [
    {
     "date": "2026-09-09",
@@ -5876,16 +6000,6 @@
     "value": 6.0
    }
   ],
-  "attr:health:base health": [
-   {
-    "date": "2023-10-31",
-    "value": 75.0
-   },
-   {
-    "date": "2024-02-20",
-    "value": 75.0
-   }
-  ],
   "attr:health:health": [
    {
     "date": "2024-02-13",
@@ -5940,16 +6054,6 @@
     "value": 9.0
    }
   ],
-  "orb-of-destruction:damage": [
-   {
-    "date": "2016-09-02",
-    "value": 46.0
-   },
-   {
-    "date": "2019-03-19",
-    "value": 48.0
-   }
-  ],
   "orb-of-destruction:alternate fire cooldown has been": [
    {
     "date": "2017-03-21",
@@ -5960,12 +6064,6 @@
    {
     "date": "2016-07-19",
     "value": 120.0
-   }
-  ],
-  "transcendence:healing": [
-   {
-    "date": "2016-07-19",
-    "value": 300.0
    }
   ]
  }

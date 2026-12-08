@@ -7,6 +7,109 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "biotic-launcher",
+   "ability_en": "Biotic Launcher",
+   "ability_cn": null,
+   "text_en": "Damage reduced from 25 to 23.",
+   "text_cn": null,
+   "before": 25.0,
+   "after": 23.0,
+   "by": -2.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "biotic-launcher",
+   "ability_en": "Biotic Launcher",
+   "ability_cn": null,
+   "text_en": "Healing explosion reduced from 60 to 50.",
+   "text_cn": null,
+   "before": 60.0,
+   "after": 50.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "regenerative-burst",
+   "ability_en": "Regenerative Burst",
+   "ability_cn": "愈合冲击",
+   "text_en": "Instant healing reduced from 50 to 40.",
+   "text_cn": null,
+   "before": 50.0,
+   "after": 40.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "instant healing",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "regenerative-burst",
+   "ability_en": "Regenerative Burst",
+   "ability_cn": "愈合冲击",
+   "text_en": "Healing over time reduced from 50 to 40.",
+   "text_cn": null,
+   "before": 50.0,
+   "after": 40.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": null
+  },
+  {
+   "patch": "en-2026-12-08-1",
+   "date": "2026-12-08",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Base health reduced from 250 to 200.",
+   "text_cn": null,
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "base health",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-11-04-1",
    "date": "2026-11-04",
    "site": "cn",
@@ -2877,6 +2980,56 @@
   }
  ],
  "values": {
+  "biotic-launcher:damage": [
+   {
+    "date": "2020-10-29",
+    "value": 24.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 23.0
+   }
+  ],
+  "biotic-launcher:healing": [
+   {
+    "date": "2020-10-29",
+    "value": 60.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 50.0
+   }
+  ],
+  "regenerative-burst:instant healing": [
+   {
+    "date": "2023-09-01",
+    "value": 40.0
+   },
+   {
+    "date": "2026-05-12",
+    "value": 50.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 40.0
+   }
+  ],
+  "regenerative-burst:healing": [
+   {
+    "date": "2026-05-12",
+    "value": 50.0
+   },
+   {
+    "date": "2026-12-08",
+    "value": 40.0
+   }
+  ],
+  "attr:health:base health": [
+   {
+    "date": "2026-12-08",
+    "value": 200.0
+   }
+  ],
   "immortality-field:无法消灭的生命值阈值": [
    {
     "date": "2026-09-09",
@@ -2955,22 +3108,6 @@
    {
     "date": "2026-05-13",
     "value": 12.0
-   }
-  ],
-  "regenerative-burst:instant healing": [
-   {
-    "date": "2023-09-01",
-    "value": 40.0
-   },
-   {
-    "date": "2026-05-12",
-    "value": 50.0
-   }
-  ],
-  "regenerative-burst:healing": [
-   {
-    "date": "2026-05-12",
-    "value": 50.0
    }
   ],
   "perk:assault-burst:攻击速度": [
@@ -3069,18 +3206,6 @@
    {
     "date": "2020-10-29",
     "value": 0.9
-   }
-  ],
-  "biotic-launcher:damage": [
-   {
-    "date": "2020-10-29",
-    "value": 24.0
-   }
-  ],
-  "biotic-launcher:healing": [
-   {
-    "date": "2020-10-29",
-    "value": 60.0
    }
   ],
   "biotic-launcher:grenade ammo": [
