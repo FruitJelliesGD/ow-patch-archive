@@ -7,6 +7,154 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "headhunter",
+   "perk_en": null,
+   "perk_cn": "猎头狂魔",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "现在需要开镜射击才能造成暴击伤害。"
+   ]
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "speed-serum",
+   "perk_en": null,
+   "perk_cn": "加速血清",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从30%降低至25%。"
+   ],
+   "before": 30.0,
+   "after": 25.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "biotic-rifle",
+   "ability_en": "Biotic Rifle",
+   "ability_cn": "生物步枪",
+   "text_en": null,
+   "text_cn": "伤害和治疗量从75点降低至70点。",
+   "before": 75.0,
+   "after": 70.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "hero-783d4ad2",
+   "perk_en": null,
+   "perk_cn": "局部麻醉",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "伤害从45点降低至30点。"
+   ],
+   "before": 45.0,
+   "after": 30.0,
+   "by": -15.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "headhunter",
+   "perk_en": null,
+   "perk_cn": "猎头狂魔",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "现在需要开镜射击才能造成暴击伤害。"
+   ]
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "speed-serum",
+   "perk_en": null,
+   "perk_cn": "加速血清",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从30%降低至25%。"
+   ],
+   "before": 30.0,
+   "after": 25.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -5448,6 +5596,16 @@
   }
  ],
  "values": {
+  "perk:speed-serum:move_speed": [
+   {
+    "date": "2026-06-17",
+    "value": 30.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 25.0
+   }
+  ],
   "biotic-rifle:damage": [
    {
     "date": "2017-03-21",
@@ -5472,6 +5630,30 @@
    {
     "date": "2026-12-08",
     "value": 70.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 70.0
+   }
+  ],
+  "perk:hero-783d4ad2:damage": [
+   {
+    "date": "2026-12-09",
+    "value": 30.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-06-16",
+    "value": 25.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
    }
   ],
   "perk:local-anesthetic:damage": [
@@ -5518,12 +5700,6 @@
     "value": 90.0
    }
   ],
-  "perk:speed-serum:move_speed": [
-   {
-    "date": "2026-06-17",
-    "value": 30.0
-   }
-  ],
   "attr:move_speed:move_speed": [
    {
     "date": "2026-06-17",
@@ -5534,16 +5710,6 @@
    {
     "date": "2026-06-16",
     "value": 100.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
-   },
-   {
-    "date": "2026-06-16",
-    "value": 25.0
    }
   ],
   "biotic-grenade:cooldown": [

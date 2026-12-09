@@ -7,6 +7,86 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "orb-of-destruction",
+   "ability_en": "Orb of Destruction",
+   "ability_cn": "灭",
+   "text_en": null,
+   "text_cn": "伤害从50点降低至45点。",
+   "before": 50.0,
+   "after": 45.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "transcendence",
+   "ability_en": null,
+   "ability_cn": "圣",
+   "text_en": null,
+   "text_cn": "治疗量从400点降低至300点。",
+   "before": 400.0,
+   "after": 300.0,
+   "by": -100.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从75点降低至50点。",
+   "before": 75.0,
+   "after": 50.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础护盾生命值从175点降低至150点。",
+   "before": 175.0,
+   "after": 150.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "基础护盾生命值",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -5908,6 +5988,10 @@
    {
     "date": "2026-12-08",
     "value": 45.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 45.0
    }
   ],
   "transcendence:healing": [
@@ -5918,6 +6002,26 @@
    {
     "date": "2026-12-08",
     "value": 300.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 300.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 100.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 50.0
+   }
+  ],
+  "attr:health:基础护盾生命值": [
+   {
+    "date": "2026-12-09",
+    "value": 150.0
    }
   ],
   "attr:health:base health": [
@@ -5998,12 +6102,6 @@
    {
     "date": "2024-09-17",
     "value": 6.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 100.0
    }
   ],
   "harmony-orb:time to wear off when not in line-of-sight": [

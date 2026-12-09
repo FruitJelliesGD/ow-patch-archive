@@ -7,6 +7,94 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "focused-rush",
+   "perk_en": null,
+   "perk_cn": "聚焦机动",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从25%降低至20%。"
+   ],
+   "before": 25.0,
+   "after": 20.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "focusing-beam",
+   "ability_en": "Focusing Beam",
+   "ability_cn": "聚焦光线",
+   "text_en": null,
+   "text_cn": "每秒基础伤害从75点降低至65点。",
+   "before": 75.0,
+   "after": 65.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "每秒基础伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "focused-rush",
+   "perk_en": null,
+   "perk_cn": "聚焦机动",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从25%降低至20%。"
+   ],
+   "before": 25.0,
+   "after": 20.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从150点降低至125点。",
+   "before": 150.0,
+   "after": 125.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -2612,6 +2700,36 @@
   }
  ],
  "values": {
+  "perk:focused-rush:move_speed": [
+   {
+    "date": "2026-02-11",
+    "value": 20.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 20.0
+   }
+  ],
+  "focusing-beam:每秒基础伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 65.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2025-03-26",
+    "value": 150.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 125.0
+   }
+  ],
   "focusing-beam:base damage per second": [
    {
     "date": "2026-12-08",
@@ -2664,26 +2782,10 @@
     "value": 30.0
    }
   ],
-  "perk:focused-rush:move_speed": [
-   {
-    "date": "2026-02-11",
-    "value": 20.0
-   }
-  ],
   "sticky-bombs:explosion damage": [
    {
     "date": "2025-04-08",
     "value": 12.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
-   },
-   {
-    "date": "2025-03-26",
-    "value": 150.0
    }
   ],
   "attr:health:shield": [

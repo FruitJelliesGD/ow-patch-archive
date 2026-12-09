@@ -7,6 +7,115 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "winged-reach",
+   "perk_en": null,
+   "perk_cn": "展翅飞翔",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "范围加成从30%降低至20%。"
+   ],
+   "before": 30.0,
+   "after": 20.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "范围加成",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "caduceus-staff",
+   "ability_en": "Caduceus Staff",
+   "ability_cn": "天使之杖",
+   "text_en": null,
+   "text_cn": "每秒治疗量从55点降低至50点。",
+   "before": 55.0,
+   "after": 50.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "每秒治疗量",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "flash-heal",
+   "ability_en": "Flash Heal",
+   "ability_cn": "快速治疗",
+   "text_en": null,
+   "text_cn": "治疗量从60点降低至50点。",
+   "before": 60.0,
+   "after": 50.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "healing",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "winged-reach",
+   "perk_en": null,
+   "perk_cn": "展翅飞翔",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "范围加成从30%降低至20%。"
+   ],
+   "before": 30.0,
+   "after": 20.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "范围加成",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从225点降低至200点。",
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -5714,6 +5823,38 @@
   }
  ],
  "values": {
+  "perk:winged-reach:范围加成": [
+   {
+    "date": "2026-12-09",
+    "value": 20.0
+   }
+  ],
+  "caduceus-staff:每秒治疗量": [
+   {
+    "date": "2026-12-09",
+    "value": 50.0
+   }
+  ],
+  "flash-heal:healing": [
+   {
+    "date": "2026-12-08",
+    "value": 50.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 50.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   }
+  ],
   "caduceus-staff:healing": [
    {
     "date": "2020-05-19",
@@ -5735,12 +5876,6 @@
     "date": "2026-04-15",
     "value": 55.0
    },
-   {
-    "date": "2026-12-08",
-    "value": 50.0
-   }
-  ],
-  "flash-heal:healing": [
    {
     "date": "2026-12-08",
     "value": 50.0
@@ -5826,12 +5961,6 @@
    {
     "date": "2024-02-13",
     "value": 1.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "caduceus-staff:secondary fire damage boost": [

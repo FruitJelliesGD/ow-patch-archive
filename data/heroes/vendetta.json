@@ -7,6 +7,112 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "palatine-fang",
+   "ability_en": "Palatine Fang",
+   "ability_cn": "帕拉蒂尼之牙",
+   "text_en": null,
+   "text_cn": "挥击伤害从45点降低至40点。",
+   "before": 45.0,
+   "after": 40.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "挥击伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "palatine-fang",
+   "ability_en": "Palatine Fang",
+   "ability_cn": "帕拉蒂尼之牙",
+   "text_en": null,
+   "text_cn": "竖直劈斩伤害从120点降低至100点。",
+   "before": 120.0,
+   "after": 100.0,
+   "by": -20.0,
+   "by_pct": null,
+   "metric": "竖直劈斩伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "whirlwind-dash",
+   "ability_en": "Whirlwind Dash",
+   "ability_cn": "旋风疾步",
+   "text_en": null,
+   "text_cn": "伤害从70点降低至55点。",
+   "before": 70.0,
+   "after": 55.0,
+   "by": -15.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "raging-storm",
+   "perk_en": null,
+   "perk_cn": "狂怒风暴",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "伤害从30点降低至25点。"
+   ],
+   "before": 30.0,
+   "after": 25.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从200点降低至175点。",
+   "before": 200.0,
+   "after": 175.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -5423,21 +5529,25 @@
   }
  ],
  "values": {
-  "palatine-fang:swing damage": [
+  "palatine-fang:挥击伤害": [
    {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "value": 40.0
    }
   ],
-  "palatine-fang:overhead strike damage": [
+  "palatine-fang:竖直劈斩伤害": [
    {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "value": 100.0
    }
   ],
   "whirlwind-dash:damage": [
    {
     "date": "2026-12-08",
+    "value": 55.0
+   },
+   {
+    "date": "2026-12-09",
     "value": 55.0
    }
   ],
@@ -5449,6 +5559,40 @@
    {
     "date": "2026-12-08",
     "value": 25.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 25.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2026-02-09",
+    "value": 175.0
+   },
+   {
+    "date": "2026-02-11",
+    "value": 175.0
+   },
+   {
+    "date": "2026-04-23",
+    "value": 200.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 175.0
+   }
+  ],
+  "palatine-fang:swing damage": [
+   {
+    "date": "2026-12-08",
+    "value": 40.0
+   }
+  ],
+  "palatine-fang:overhead strike damage": [
+   {
+    "date": "2026-12-08",
+    "value": 100.0
    }
   ],
   "attr:health:base health": [
@@ -5589,20 +5733,6 @@
    {
     "date": "2026-06-16",
     "value": 7.5
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2026-02-09",
-    "value": 175.0
-   },
-   {
-    "date": "2026-02-11",
-    "value": 175.0
-   },
-   {
-    "date": "2026-04-23",
-    "value": 200.0
    }
   ],
   "onslaught-passive:每层效果的移动速度加成": [

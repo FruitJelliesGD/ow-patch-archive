@@ -7,6 +7,109 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "solar-rifle",
+   "ability_en": "Solar Rifle",
+   "ability_cn": "阳焰步枪",
+   "text_en": null,
+   "text_cn": "辅助攻击治疗量从每秒115点降低至100点。",
+   "before": null,
+   "after": null,
+   "by": null,
+   "by_pct": null,
+   "metric": null,
+   "unit": null
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "solar-rifle",
+   "ability_en": "Solar Rifle",
+   "ability_cn": "阳焰步枪",
+   "text_en": null,
+   "text_cn": "主要攻击模式伤害从75点降低至65点。",
+   "before": 75.0,
+   "after": 65.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "主要攻击模式伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "solar-rifle",
+   "ability_en": "Solar Rifle",
+   "ability_cn": "阳焰步枪",
+   "text_en": null,
+   "text_cn": "辅助攻击治疗量从每秒115点降低至100点。",
+   "before": null,
+   "after": null,
+   "by": null,
+   "by_pct": null,
+   "metric": null,
+   "unit": null
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "captive-sun",
+   "ability_en": "Captive Sun",
+   "ability_cn": "桎梏灼日",
+   "text_en": null,
+   "text_cn": "日灼爆炸伤害从160点降低至140点。",
+   "before": 160.0,
+   "after": 140.0,
+   "by": -20.0,
+   "by_pct": null,
+   "metric": "日灼爆炸伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -2928,6 +3031,28 @@
   }
  ],
  "values": {
+  "solar-rifle:主要攻击模式伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 65.0
+   }
+  ],
+  "captive-sun:日灼爆炸伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 140.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   }
+  ],
   "solar-rifle:secondary fire healing per second": [
    {
     "date": "2023-10-10",
@@ -3096,12 +3221,6 @@
    {
     "date": "2024-03-08",
     "value": 0.65
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "solar-rifle:ammo": [

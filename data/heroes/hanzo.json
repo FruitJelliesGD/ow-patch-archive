@@ -7,6 +7,67 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "storm-arrow",
+   "ability_en": "Storm Arrow",
+   "ability_cn": "岚",
+   "text_en": null,
+   "text_cn": "伤害从75点降低至70点。",
+   "before": 75.0,
+   "after": 70.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "dragonstrike",
+   "ability_en": "Dragonstrike",
+   "ability_cn": "竜",
+   "text_en": null,
+   "text_cn": "每秒伤害从400点降低至300点。",
+   "before": 400.0,
+   "after": 300.0,
+   "by": -100.0,
+   "by_pct": null,
+   "metric": "每秒伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -15,9 +76,9 @@
    "kind": "ability",
    "dimension": "ability",
    "mode": "standard",
-   "ability_slug": "storm-arrows",
-   "ability_en": "Storm Arrows",
-   "ability_cn": null,
+   "ability_slug": "storm-arrow",
+   "ability_en": "Storm Arrow",
+   "ability_cn": "岚",
    "text_en": "Damage reduced from 75 to 70.",
    "text_cn": null,
    "before": 75.0,
@@ -2852,10 +2913,46 @@
   }
  ],
  "values": {
-  "storm-arrows:damage": [
+  "storm-arrow:damage": [
+   {
+    "date": "2018-05-22",
+    "value": 70.0
+   },
+   {
+    "date": "2020-01-28",
+    "value": 60.0
+   },
+   {
+    "date": "2020-06-16",
+    "value": 70.0
+   },
+   {
+    "date": "2024-02-13",
+    "value": 75.0
+   },
    {
     "date": "2026-12-08",
     "value": 70.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 70.0
+   }
+  ],
+  "dragonstrike:每秒伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 300.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
    }
   ],
   "dragonstrike:damage": [
@@ -2946,24 +3043,6 @@
     "value": 15.0
    }
   ],
-  "storm-arrow:damage": [
-   {
-    "date": "2018-05-22",
-    "value": 70.0
-   },
-   {
-    "date": "2020-01-28",
-    "value": 60.0
-   },
-   {
-    "date": "2020-06-16",
-    "value": 70.0
-   },
-   {
-    "date": "2024-02-13",
-    "value": 75.0
-   }
-  ],
   "storm-arrow:cooldown": [
    {
     "date": "2018-07-24",
@@ -2972,12 +3051,6 @@
    {
     "date": "2024-02-13",
     "value": 8.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "lunge:lunge cooldown": [

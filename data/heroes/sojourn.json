@@ -7,6 +7,129 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "dual-thrusters",
+   "perk_en": null,
+   "perk_cn": "双重推进器",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "现在也会使机动滑铲冷却时间延长2秒。"
+   ]
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "railgun",
+   "ability_en": "Railgun",
+   "ability_cn": "电磁炮",
+   "text_en": null,
+   "text_cn": "辅助攻击模式伤害从120点降低至110点。",
+   "before": 120.0,
+   "after": 110.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "辅助攻击模式伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "disruptor-shot",
+   "ability_en": "Disruptor Shot",
+   "ability_cn": "干扰弹",
+   "text_en": null,
+   "text_cn": "每秒伤害从90点降低至75点。",
+   "before": 90.0,
+   "after": 75.0,
+   "by": -15.0,
+   "by_pct": null,
+   "metric": "每秒伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "dual-thrusters",
+   "perk_en": null,
+   "perk_cn": "双重推进器",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "现在也会使机动滑铲冷却时间延长2秒。"
+   ]
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从225点降低至200点。",
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": null,
+   "subject": null,
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "伤害从蓄力射击伤害的50%提高至60%。"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": null,
+   "subject": null,
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "伤害从75点提高至85点。"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -4721,6 +4844,32 @@
   }
  ],
  "values": {
+  "railgun:辅助攻击模式伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 110.0
+   }
+  ],
+  "disruptor-shot:每秒伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 75.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2025-08-27",
+    "value": 225.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   }
+  ],
   "railgun:secondary fire damage": [
    {
     "date": "2026-12-08",
@@ -4763,16 +4912,6 @@
    {
     "date": "2026-06-16",
     "value": 115.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
-   },
-   {
-    "date": "2025-08-27",
-    "value": 225.0
    }
   ],
   "power-slide:cooldown": [

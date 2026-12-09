@@ -7,6 +7,115 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "hammer-time",
+   "perk_en": null,
+   "perk_cn": "铁锤快抡",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从20%降低至15%。"
+   ],
+   "before": 20.0,
+   "after": 15.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "overload",
+   "ability_en": "Overload",
+   "ability_cn": "热力过载",
+   "text_en": null,
+   "text_cn": "过量生命值从100点降低至75点。",
+   "before": 100.0,
+   "after": 75.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "overhealth",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "hero-4b6bdfb2",
+   "ability_en": null,
+   "ability_cn": "熔火核心",
+   "text_en": null,
+   "text_cn": "每秒伤害从190点降低至160点。",
+   "before": 190.0,
+   "after": 160.0,
+   "by": -30.0,
+   "by_pct": null,
+   "metric": "每秒伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "hammer-time",
+   "perk_en": null,
+   "perk_cn": "铁锤快抡",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "移动速度加成从20%降低至15%。"
+   ],
+   "before": 20.0,
+   "after": 15.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "move_speed",
+   "unit": "pct"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从225点降低至175点。",
+   "before": 225.0,
+   "after": 175.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -4634,6 +4743,12 @@
   }
  ],
  "values": {
+  "perk:hammer-time:move_speed": [
+   {
+    "date": "2026-12-09",
+    "value": 15.0
+   }
+  ],
   "overload:overhealth": [
    {
     "date": "2023-10-10",
@@ -4646,6 +4761,26 @@
    {
     "date": "2026-12-08",
     "value": 75.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 75.0
+   }
+  ],
+  "hero-4b6bdfb2:每秒伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 160.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 175.0
    }
   ],
   "molten-core:damage": [
@@ -4736,12 +4871,6 @@
    {
     "date": "2024-08-20",
     "value": 75.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "rivet-gun:primary fire recovery time": [

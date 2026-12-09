@@ -7,6 +7,92 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "a-36-tactical-grenade",
+   "ability_en": "A-36 Tactical Grenade",
+   "ability_cn": "A-36战术榴弹",
+   "text_en": null,
+   "text_cn": "爆炸伤害从100点降低至90点。",
+   "before": 100.0,
+   "after": 90.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "爆炸伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "configuration-artillery",
+   "ability_en": "Configuration Artillery",
+   "ability_cn": "火炮模式",
+   "text_en": null,
+   "text_cn": "爆炸伤害从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "爆炸伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "lindholm-explosives",
+   "perk_en": null,
+   "perk_cn": "林德霍姆炸药",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "爆炸伤害从90点降低至80点。",
+    "命中伤害从50点降低至40点。"
+   ],
+   "before": 90.0,
+   "after": 80.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "爆炸伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从225点降低至200点。",
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -37,8 +123,8 @@
    "dimension": "ability",
    "mode": "standard",
    "ability_slug": "configuration-artillery",
-   "ability_en": "Configuration: Artillery",
-   "ability_cn": null,
+   "ability_en": "Configuration Artillery",
+   "ability_cn": "火炮模式",
    "text_en": "Explosion damage reduced from 250 to 200.",
    "text_cn": null,
    "before": 250.0,
@@ -2503,6 +2589,34 @@
   }
  ],
  "values": {
+  "a-36-tactical-grenade:爆炸伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 90.0
+   }
+  ],
+  "configuration-artillery:爆炸伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   }
+  ],
+  "perk:lindholm-explosives:爆炸伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 80.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   }
+  ],
   "a-36-tactical-grenade:explosion damage": [
    {
     "date": "2026-12-08",
@@ -2551,12 +2665,6 @@
    {
     "date": "2024-09-17",
     "value": 2.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "configuration-assault:cooldown": [

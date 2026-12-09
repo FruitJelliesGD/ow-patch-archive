@@ -7,6 +7,65 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "secondary-fire",
+   "ability_en": null,
+   "ability_cn": "辅助攻击模式",
+   "text_en": null,
+   "text_cn": "命中伤害从50点降低至40点。",
+   "before": 50.0,
+   "after": 40.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "命中伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从125点降低至100点。",
+   "before": 125.0,
+   "after": 100.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础护盾生命值从150点降低至125点。",
+   "before": 150.0,
+   "after": 125.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "基础护盾生命值",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -3069,6 +3128,28 @@
   }
  ],
  "values": {
+  "secondary-fire:命中伤害": [
+   {
+    "date": "2026-12-09",
+    "value": 40.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2026-12-09",
+    "value": 100.0
+   }
+  ],
+  "attr:health:基础护盾生命值": [
+   {
+    "date": "2026-01-09",
+    "value": 200.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 125.0
+   }
+  ],
   "secondary-fire:impact damage": [
    {
     "date": "2026-12-08",
@@ -3117,12 +3198,6 @@
    {
     "date": "2026-09-08",
     "value": 1.25
-   }
-  ],
-  "attr:health:基础护盾生命值": [
-   {
-    "date": "2026-01-09",
-    "value": 200.0
    }
   ],
   "teleporter:base shield health": [

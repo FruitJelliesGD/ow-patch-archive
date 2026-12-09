@@ -7,6 +7,109 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "biotic-launcher",
+   "ability_en": null,
+   "ability_cn": "生化榴弹枪",
+   "text_en": null,
+   "text_cn": "伤害从25点降低至23点。",
+   "before": 25.0,
+   "after": 23.0,
+   "by": -2.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "biotic-launcher",
+   "ability_en": null,
+   "ability_cn": "生化榴弹枪",
+   "text_en": null,
+   "text_cn": "爆炸治疗量从60点降低至50点。",
+   "before": 60.0,
+   "after": 50.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "爆炸治疗量",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "regenerative-burst",
+   "ability_en": "Regenerative Burst",
+   "ability_cn": "愈合冲击",
+   "text_en": null,
+   "text_cn": "瞬发治疗量从50点降低至40点。",
+   "before": 50.0,
+   "after": 40.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "瞬发治疗量",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "regenerative-burst",
+   "ability_en": "Regenerative Burst",
+   "ability_cn": "愈合冲击",
+   "text_en": null,
+   "text_cn": "持续治疗量从50点降低至40点。",
+   "before": 50.0,
+   "after": 40.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "持续治疗量",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -2988,6 +3091,42 @@
    {
     "date": "2026-12-08",
     "value": 23.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 23.0
+   }
+  ],
+  "biotic-launcher:爆炸治疗量": [
+   {
+    "date": "2026-12-09",
+    "value": 50.0
+   }
+  ],
+  "regenerative-burst:瞬发治疗量": [
+   {
+    "date": "2026-12-09",
+    "value": 40.0
+   }
+  ],
+  "regenerative-burst:持续治疗量": [
+   {
+    "date": "2026-05-13",
+    "value": 50.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 40.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
    }
   ],
   "biotic-launcher:healing": [
@@ -3086,12 +3225,6 @@
     "value": 50.0
    }
   ],
-  "regenerative-burst:持续治疗量": [
-   {
-    "date": "2026-05-13",
-    "value": 50.0
-   }
-  ],
   "regenerative-burst:cooldown": [
    {
     "date": "2020-03-13",
@@ -3156,12 +3289,6 @@
    {
     "date": "2024-12-10",
     "value": 12.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "biotic-launcher:primary fire ammo": [

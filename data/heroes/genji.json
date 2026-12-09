@@ -7,6 +7,91 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "swift-strike",
+   "ability_en": "Swift Strike",
+   "ability_cn": "影",
+   "text_en": null,
+   "text_cn": "伤害从60点降低至50点。",
+   "before": 60.0,
+   "after": 50.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "dragonblade",
+   "ability_en": "Dragonblade",
+   "ability_cn": "斩",
+   "text_en": null,
+   "text_cn": "伤害从100点降低至90点。",
+   "before": 100.0,
+   "after": 90.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "perk",
+   "dimension": "perk",
+   "mode": "standard",
+   "perk_slug": "blade-twisting",
+   "perk_en": null,
+   "perk_cn": "扭转刃影",
+   "status": "changed",
+   "lines_en": [],
+   "lines_cn": [
+    "伤害从25点降低至15点。"
+   ],
+   "before": 25.0,
+   "after": 15.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-09-1",
+   "date": "2026-12-09",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月9日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从250点降低至200点。",
+   "before": 250.0,
+   "after": 200.0,
+   "by": -50.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-08-1",
    "date": "2026-12-08",
    "site": "en",
@@ -4301,6 +4386,10 @@
    {
     "date": "2026-12-08",
     "value": 50.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 50.0
    }
   ],
   "dragonblade:damage": [
@@ -4319,12 +4408,30 @@
    {
     "date": "2026-12-08",
     "value": 90.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 90.0
    }
   ],
   "perk:blade-twisting:damage": [
    {
     "date": "2026-12-08",
     "value": 15.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 15.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 250.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
    }
   ],
   "attr:health:base health": [
@@ -4389,12 +4496,6 @@
    {
     "date": "2024-02-13",
     "value": 0.7
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 250.0
    }
   ],
   "shuriken:damage": [
