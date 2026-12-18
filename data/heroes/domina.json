@@ -7,6 +7,65 @@
  "role": "tank",
  "timeline": [
   {
+   "patch": "en-2026-12-18-1",
+   "date": "2026-12-18",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 18, 2026",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "barrier-array",
+   "ability_en": "Barrier Array",
+   "ability_cn": "屏障阵列",
+   "text_en": "Barrier health per segment reduced from 225 to 200.",
+   "text_cn": null,
+   "before": 225.0,
+   "after": 200.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "barrier",
+   "unit": "hp"
+  },
+  {
+   "patch": "en-2026-12-18-1",
+   "date": "2026-12-18",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 18, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Shield health increased from 325 to 350. Total health increased from 425 to 450.",
+   "text_cn": null,
+   "before": 325.0,
+   "after": 350.0,
+   "by": 25.0,
+   "by_pct": null,
+   "metric": "shield",
+   "unit": "hp"
+  },
+  {
+   "patch": "en-2026-12-18-1",
+   "date": "2026-12-18",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 18, 2026",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": "Total health increased from 425 to 450.",
+   "text_cn": null,
+   "before": 425.0,
+   "after": 450.0,
+   "by": 25.0,
+   "by_pct": null,
+   "metric": "total health",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-12-09-1",
    "date": "2026-12-09",
    "site": "cn",
@@ -1100,6 +1159,28 @@
   }
  ],
  "values": {
+  "barrier-array:barrier": [
+   {
+    "date": "2026-07-30",
+    "value": 7.0
+   },
+   {
+    "date": "2026-12-18",
+    "value": 200.0
+   }
+  ],
+  "attr:health:shield": [
+   {
+    "date": "2026-12-18",
+    "value": 350.0
+   }
+  ],
+  "attr:health:total health": [
+   {
+    "date": "2026-12-18",
+    "value": 450.0
+   }
+  ],
   "barrier-array:cooldown": [
    {
     "date": "2026-07-31",
@@ -1202,12 +1283,6 @@
    {
     "date": "2026-08-12",
     "value": 500.0
-   }
-  ],
-  "barrier-array:barrier": [
-   {
-    "date": "2026-07-30",
-    "value": 7.0
    }
   ],
   "attr:health:barrier": [

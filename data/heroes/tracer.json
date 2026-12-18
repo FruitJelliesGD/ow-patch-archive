@@ -7,6 +7,27 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "en-2026-12-18-1",
+   "date": "2026-12-18",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 18, 2026",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "pulse-pistols",
+   "ability_en": "Pulse Pistols",
+   "ability_cn": "脉冲双枪",
+   "text_en": "Damage reduced from 5.75 to 5.5.",
+   "text_cn": null,
+   "before": 5.75,
+   "after": 5.5,
+   "by": -0.25,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-12-09-1",
    "date": "2026-12-09",
    "site": "cn",
@@ -4176,6 +4197,36 @@
   }
  ],
  "values": {
+  "pulse-pistols:damage": [
+   {
+    "date": "2022-12-06",
+    "value": 6.0
+   },
+   {
+    "date": "2022-12-15",
+    "value": 5.5
+   },
+   {
+    "date": "2023-08-10",
+    "value": 5.0
+   },
+   {
+    "date": "2023-12-05",
+    "value": 6.0
+   },
+   {
+    "date": "2024-08-23",
+    "value": 5.5
+   },
+   {
+    "date": "2026-06-17",
+    "value": 5.25
+   },
+   {
+    "date": "2026-12-18",
+    "value": 5.5
+   }
+  ],
   "attr:health:health": [
    {
     "date": "2024-02-13",
@@ -4208,32 +4259,6 @@
    {
     "date": "2026-08-12",
     "value": 12.0
-   }
-  ],
-  "pulse-pistols:damage": [
-   {
-    "date": "2022-12-06",
-    "value": 6.0
-   },
-   {
-    "date": "2022-12-15",
-    "value": 5.5
-   },
-   {
-    "date": "2023-08-10",
-    "value": 5.0
-   },
-   {
-    "date": "2023-12-05",
-    "value": 6.0
-   },
-   {
-    "date": "2024-08-23",
-    "value": 5.5
-   },
-   {
-    "date": "2026-06-17",
-    "value": 5.25
    }
   ],
   "attr:base_stat:pulse pistols base damage": [

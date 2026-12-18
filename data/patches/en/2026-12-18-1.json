@@ -1,0 +1,815 @@
+{
+ "id": "en-2026-12-18-1",
+ "site": "en",
+ "date": "2026-12-18",
+ "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+ "title": "Overwatch Retail Patch Notes – December 18, 2026",
+ "seq": 1,
+ "sections": [
+  {
+   "type": "generic_update",
+   "title": "6v6 Hero Updates",
+   "role": null,
+   "description": "6v6 Hero Updates\n\nDeveloper Comments: These changes target specific elements of hero kits that require further adjustments following the Health pool reductions in Season 6, bringing them more in line with the intended goals of those changes.\n\nWhile this patch focuses on individual hero adjustments, we’re continuing to evaluate broader changes to 6v6 for future updates. We’ll continue monitoring hero performance and player feedback to help guide future balance decisions.",
+   "dev": "Developer Comments: These changes target specific elements of hero kits that require further adjustments following the Health pool reductions in Season 6, bringing them more in line with the intended goals of those changes. While this patch focuses on individual hero adjustments, we’re continuing to evaluate broader changes to 6v6 for future updates. We’ll continue monitoring hero performance and player feedback to help guide future balance decisions.",
+   "heroes": [],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "Tank",
+   "role": "tank",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "d-va",
+     "name_en": "D.Va",
+     "name_cn": "D.Va",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/1f6a7dcd9f35dcd719cb4672fe714610cebb7c13037d1a77a27fb0b1b795ddaa.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": "Mech base health reduced from 350 to 325. Total health reduced from 600 to 575.",
+       "text_cn": null,
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 350.0,
+       "after": 325.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "mech base health",
+       "unit": null
+      },
+      {
+       "text_en": "Total health reduced from 600 to 575.",
+       "text_cn": null,
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 600.0,
+       "after": 575.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "total health",
+       "unit": null
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Fusion Cannons",
+       "name_cn": "聚变机炮",
+       "slug": "fusion-cannons",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/1b8dd81bd8353ce0a66009578dc4d7b6a51464e5bc7898010053ff46159f4fa1.png",
+       "changes": [
+        {
+         "text_en": "Damage per pellet reduced from 2 to 1.8.",
+         "text_cn": null,
+         "before": 2.0,
+         "after": 1.8,
+         "by": -0.2,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage per pellet",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "domina",
+     "name_en": "Domina",
+     "name_cn": "金驭",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/63c3e4cb2c594cfdbc2298836162abc7c6c0da75c22032aeb58700fd6e0da40d.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": "Shield health increased from 325 to 350. Total health increased from 425 to 450.",
+       "text_cn": null,
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 325.0,
+       "after": 350.0,
+       "by": 25.0,
+       "by_pct": null,
+       "metric": "shield",
+       "unit": "hp"
+      },
+      {
+       "text_en": "Total health increased from 425 to 450.",
+       "text_cn": null,
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 425.0,
+       "after": 450.0,
+       "by": 25.0,
+       "by_pct": null,
+       "metric": "total health",
+       "unit": null
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Barrier Array",
+       "name_cn": "屏障阵列",
+       "slug": "barrier-array",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/909e0bb235934d7961a51fe41f90fadafaee33784b8199f62c92f3dd946da76f.png",
+       "changes": [
+        {
+         "text_en": "Barrier health per segment reduced from 225 to 200.",
+         "text_cn": null,
+         "before": 225.0,
+         "after": 200.0,
+         "by": -25.0,
+         "by_pct": null,
+         "metric": "barrier",
+         "raw_metric": "barrier health per segment",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "doomfist",
+     "name_en": "Doomfist",
+     "name_cn": "末日铁拳",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/36dc867dd65cff81b5154c34531a9c520059c6f8c907631a6f99e049a6777dbb.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Hand Cannon",
+       "name_cn": "手炮",
+       "slug": "hand-cannon",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/3b3a99fadfbd19067a787782d7152ae500ada480f40ae773b9c6d5f8909dd80f.png",
+       "changes": [
+        {
+         "text_en": "Damage per pellet reduced from 5 to 4.5.",
+         "text_cn": null,
+         "before": 5.0,
+         "after": 4.5,
+         "by": -0.5,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage per pellet",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "junker-queen",
+     "name_en": "Junker Queen",
+     "name_cn": "渣客女王",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a362b9dba4f5f4f704076945f3c72d7d442d536ffcc2fc5735062f4a1cee8031.png",
+     "dev_note": "Developer Comments: Junker Queen has become stronger than intended following changes to her health and Carnage’s cooldown in all modes. We’re reverting the Carnage cooldown reduction in both 5v5 and 6v6, while also slightly reducing Scattergun’s damage in 6v6 to further address her effectiveness in that mode.",
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Scattergun",
+       "name_cn": "散弹枪",
+       "slug": "scattergun",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2d5df1a8232c23ea96183a39a9ce930b26c53e87dc12ff77bd972e4805690c6f.png",
+       "changes": [
+        {
+         "text_en": "Damage per pellet reduced from 8 to 7.5.",
+         "text_cn": null,
+         "before": 8.0,
+         "after": 7.5,
+         "by": -0.5,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage per pellet",
+         "unit": null
+        }
+       ]
+      },
+      {
+       "name_en": "Carnage",
+       "name_cn": "血斩",
+       "slug": "carnage",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/85c3796fdb062e1038fb130450f1586ce1f3c047886b0baf13f937d93a4e05d4.png",
+       "changes": [
+        {
+         "text_en": "Cooldown increased from 7 to 9 seconds.",
+         "text_cn": null,
+         "before": 7.0,
+         "after": 9.0,
+         "by": 2.0,
+         "by_pct": null,
+         "metric": "cooldown",
+         "raw_metric": "cooldown",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "reinhardt",
+     "name_en": "Reinhardt",
+     "name_cn": "莱因哈特",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/8d7938a2e3629b8ba9982f32f0a6c2a9e4a342912d90cb1b93145d100d300458.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Barrier Field",
+       "name_cn": "屏障力场",
+       "slug": "barrier-field",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/423dec435587464e24a663cdd4f35178020854e1f924af5902eebba5be9607f2.png",
+       "changes": [
+        {
+         "text_en": "Regeneration rate reduced from 180 to 150.",
+         "text_cn": null,
+         "before": 180.0,
+         "after": 150.0,
+         "by": -30.0,
+         "by_pct": null,
+         "metric": "regeneration rate",
+         "raw_metric": "regeneration rate",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "roadhog",
+     "name_en": "Roadhog",
+     "name_cn": "路霸",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/b8afaed1ce60cbddfc555d778839d4670868537a4319814da4ba13cdd1159887.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Take a Breather",
+       "name_cn": "呼吸器",
+       "slug": "take-a-breather",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/064bde1e9f9f65e2a1ca0898abe09432394dca3b0729da0dcccff41b5f5be69b.png",
+       "changes": [
+        {
+         "text_en": "Resource drain rate reduced from 50 to 33.",
+         "text_cn": null,
+         "before": 50.0,
+         "after": 33.0,
+         "by": -17.0,
+         "by_pct": null,
+         "metric": "resource drain rate",
+         "raw_metric": "resource drain rate",
+         "unit": null
+        },
+        {
+         "text_en": "Total healing reduced from 400 to 350.",
+         "text_cn": null,
+         "before": 400.0,
+         "after": 350.0,
+         "by": -50.0,
+         "by_pct": null,
+         "metric": "total healing",
+         "raw_metric": "total healing",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "Damage",
+   "role": "damage",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "anran",
+     "name_en": "Anran",
+     "name_cn": "安燃",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/feb9354bbc89836febf20182fb1b160d4c63588c9e86f476fea11e5cf9f65d4a.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Fan the Flames",
+       "name_cn": "煽火风",
+       "slug": "fan-the-flames",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/66ed3af8219952edc022c4ef08c65191cdd6839aae0a2c451f70f8f61d2bc7de.png",
+       "changes": [
+        {
+         "text_en": "Impact damage increased from 5 to 5.5.",
+         "text_cn": null,
+         "before": 5.0,
+         "after": 5.5,
+         "by": 0.5,
+         "by_pct": null,
+         "metric": "impact damage",
+         "raw_metric": "impact damage",
+         "unit": null
+        }
+       ]
+      },
+      {
+       "name_en": "Dancing Blaze",
+       "name_cn": "熠闪舞",
+       "slug": "dancing-blaze",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/c8a106a2acae1b9edf47495af102cf17fd7e8320c76b201d533f5723afc45d14.png",
+       "changes": [
+        {
+         "text_en": "Healing per subsequent hit increased from 15 to 20.",
+         "text_cn": null,
+         "before": 15.0,
+         "after": 20.0,
+         "by": 5.0,
+         "by_pct": null,
+         "metric": "healing",
+         "raw_metric": "healing per subsequent hit",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "ashe",
+     "name_en": "Ashe",
+     "name_cn": "艾什",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f630fcc1445be2f01092115abd0f898ed7317ba25531dcfad2d9792a24def7d4.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Dynamite",
+       "name_cn": "延时雷管",
+       "slug": "dynamite",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/0e2cc18253fc824f3eac3df4623dfb03210937e27901cc868a8694a4a65e68ad.png",
+       "changes": [
+        {
+         "text_en": "Damage over time reduced from 100 to 90.",
+         "text_cn": null,
+         "before": 100.0,
+         "after": 90.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage over time",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "bastion",
+     "name_en": "Bastion",
+     "name_cn": "堡垒",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/78a150dd7baf1d3dd87ad8b4bac9cb38b03bcb135e9b6fe70ad26092347739bb.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Configuration: Assault",
+       "name_cn": "强攻模式",
+       "slug": "configuration-assault",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/c3391c7eb4ce0ac2483d1821299fa684072e2ace043ac6ae7839f81f09c187f9.png",
+       "changes": [
+        {
+         "text_en": "Damage reduced from 12 to 11.",
+         "text_cn": null,
+         "before": 12.0,
+         "after": 11.0,
+         "by": -1.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "junkrat",
+     "name_en": "Junkrat",
+     "name_cn": "狂鼠",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f807df911fec53e9c86107affc4d7a5c08612ae0de1baafe7c12352a048b9b52.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Frag Launcher",
+       "name_cn": "榴弹发射器",
+       "slug": "frag-launcher",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/b8ba613f23c771523b25caf8db1d43f518c9267b13fea2a684a2610ae46585f1.png",
+       "changes": [
+        {
+         "text_en": "Explosion damage reduced from 80 to 70.",
+         "text_cn": null,
+         "before": 80.0,
+         "after": 70.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "explosion damage",
+         "raw_metric": "explosion damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "pharah",
+     "name_en": "Pharah",
+     "name_cn": "法老之鹰",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/11bf5153c33d1f37f5d337046af63d7da6c634a0f1047da8fbb8610a14268f3a.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Rocket Launcher",
+       "name_cn": "火箭发射器",
+       "slug": "rocket-launcher",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f41d86b7413491d430cf2bf9802f8110062ab190819b423098a642286443ff74.png",
+       "changes": [
+        {
+         "text_en": "Explosion damage reduced from 80 to 70.",
+         "text_cn": null,
+         "before": 80.0,
+         "after": 70.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "explosion damage",
+         "raw_metric": "explosion damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "sierra",
+     "name_en": "Sierra",
+     "name_cn": "西拉",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/9df12aa85763497cd054257ccab04ef055a6c4c39334bbed0cd513ddff5cb395.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Helix Rifle",
+       "name_cn": "螺旋步枪",
+       "slug": "helix-rifle",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d12e2bc19f1619b71d13816c01ef96ad54bb6a7cb4ee00ae8bea8be3d2e2102d.png",
+       "changes": [
+        {
+         "text_en": "Damage increased from 7.5 to 8.",
+         "text_cn": null,
+         "before": 7.5,
+         "after": 8.0,
+         "by": 0.5,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "torbjorn",
+     "name_en": "Torbjörn",
+     "name_cn": "托比昂",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/b1b376c95ed7f017b9be712c9069305c7e5cb26b010aa988697805ffa1cc20a5.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Rivet Gun",
+       "name_cn": "铆钉枪",
+       "slug": "rivet-gun",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2020ce8ffa1d19edbfa7097499ed5763ac18500a0f76cde75cc37243fd6aab27.png",
+       "changes": [
+        {
+         "text_en": "Primary Fire damage reduced from 70 to 65.",
+         "text_cn": null,
+         "before": 70.0,
+         "after": 65.0,
+         "by": -5.0,
+         "by_pct": null,
+         "metric": "primary fire damage",
+         "raw_metric": "primary fire damage",
+         "unit": null
+        }
+       ]
+      },
+      {
+       "name_en": "Deploy Turret",
+       "name_cn": "部署炮台",
+       "slug": "deploy-turret",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/856576a7a6b8bc93e8024a152a8a300178ed4030c869edebaaf61469cdbc330c.png",
+       "changes": [
+        {
+         "text_en": "Damage reduced from 12 to 11.",
+         "text_cn": null,
+         "before": 12.0,
+         "after": 11.0,
+         "by": -1.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "tracer",
+     "name_en": "Tracer",
+     "name_cn": "猎空",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/8128dd5e945b4b0e39f21636cde33f0af9f685d04babb8491a0c73a3c48b9179.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Pulse Pistols",
+       "name_cn": "脉冲双枪",
+       "slug": "pulse-pistols",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/17a3bc41fc57a8527c4f44a5615e249acca62cb69319e52b61d499e4e91cf346.png",
+       "changes": [
+        {
+         "text_en": "Damage reduced from 5.75 to 5.5.",
+         "text_cn": null,
+         "before": 5.75,
+         "after": 5.5,
+         "by": -0.25,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "widowmaker",
+     "name_en": "Widowmaker",
+     "name_cn": "黑百合",
+     "role": "damage",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/170aeb0ae3da053cbfd3b7db386db88a904745d692361a006048928cc9a1990a.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": "Base health reduced from 200 to 175.",
+       "text_cn": null,
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 200.0,
+       "after": 175.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "base health",
+       "unit": null
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Venom Mine",
+       "name_cn": "剧毒诡雷",
+       "slug": "venom-mine",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/800b4cd6b00024479ac681dc160a50030a3883a334499da6c6918d7c239bec55.png",
+       "changes": [
+        {
+         "text_en": "Total damage reduced from 125 to 100.",
+         "text_cn": null,
+         "before": 125.0,
+         "after": 100.0,
+         "by": -25.0,
+         "by_pct": null,
+         "metric": "total damage",
+         "raw_metric": "total damage",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "Support",
+   "role": "support",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "juno",
+     "name_en": "Juno",
+     "name_cn": "朱诺",
+     "role": "support",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/342a43327798660f29039e6a7f3f0a922097b03419eded7434cb1edb2e444bbb.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Orbital Ray",
+       "name_cn": "轨道射线",
+       "slug": "orbital-ray",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/5723182cddc6719ee19a5b35d840d2fb3ed933c861f3f66514d66fc29630c84a.png",
+       "changes": [
+        {
+         "text_en": "Damage boost reduced from 30% to 25%.",
+         "text_cn": null,
+         "before": null,
+         "after": null,
+         "by": null,
+         "by_pct": null,
+         "metric": null,
+         "raw_metric": null,
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "mizuki",
+     "name_en": "Mizuki",
+     "name_cn": "瑞稀",
+     "role": "support",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/192ba53e30db9ceaea964dc67a30351db1c2431033d827f0b9af0ab537be2bad.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Healing Kasa",
+       "name_cn": "疗魂斗笠",
+       "slug": "healing-kasa",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/c97cbb4a6b1e7be7ce6d0f26434efc8e6d18674b24d29bff3d17389b43dedec9.png",
+       "changes": [
+        {
+         "text_en": "Healing per bounce increased from 80/60/40/20 to 85/65/45/25.",
+         "text_cn": null,
+         "before": null,
+         "after": null,
+         "by": null,
+         "by_pct": null,
+         "metric": null,
+         "raw_metric": null,
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "sombra",
+     "name_en": "Sombra",
+     "name_cn": "黑影",
+     "role": "support",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4fa20d93cb1de8fcee163484d5dbd5ec1dd04d234019eaf4b7c159d3a62be64a.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Hotfix",
+       "name_cn": "在线修复",
+       "slug": "hotfix",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/8646a0e19104f5185b6296c0123fd768c3333a18ffe4aa922e2724df9b2aa041.png",
+       "changes": [
+        {
+         "text_en": "Duration reduced from 12 to 10 seconds.",
+         "text_cn": null,
+         "before": 12.0,
+         "after": 10.0,
+         "by": -2.0,
+         "by_pct": null,
+         "metric": "duration",
+         "raw_metric": "duration",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "generic_update",
+   "title": "5v5 Hero Updates",
+   "role": null,
+   "description": "5v5 Hero Updates\n\nNote: Changes which apply to both 5v5 and 6v6 are italicized.",
+   "dev": "Note: Changes which apply to both 5v5 and 6v6 are italicized.",
+   "heroes": [],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "Tank",
+   "role": "tank",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "junker-queen",
+     "name_en": "Junker Queen",
+     "name_cn": "渣客女王",
+     "role": "tank",
+     "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a362b9dba4f5f4f704076945f3c72d7d442d536ffcc2fc5735062f4a1cee8031.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Carnage",
+       "name_cn": "血斩",
+       "slug": "carnage",
+       "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/85c3796fdb062e1038fb130450f1586ce1f3c047886b0baf13f937d93a4e05d4.png",
+       "changes": [
+        {
+         "text_en": "Cooldown increased from 7 to 9 seconds.",
+         "text_cn": null,
+         "before": 7.0,
+         "after": 9.0,
+         "by": 2.0,
+         "by_pct": null,
+         "metric": "cooldown",
+         "raw_metric": "cooldown",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  }
+ ],
+ "raw_text": null,
+ "hash": "sha256:b037626e9aa5830883d128bbedbfd3ee317925bd1459a645436042fe1a58cc67"
+}
