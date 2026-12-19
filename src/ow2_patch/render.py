@@ -33,7 +33,7 @@ def _render_section(section: Section) -> list[str]:
     if section.description:
         lines += [section.description, ""]
     if section.dev:
-        lines += [f"*开发者注：{section.dev}*", ""]
+        lines += [f"开发者注：{section.dev}", ""]
     for map_update in section.maps:
         heading = " ".join(p for p in (map_update.map_name, map_update.area) if p)
         lines.append(f"#### {heading}" if heading else "####")
@@ -47,7 +47,7 @@ def _render_section(section: Section) -> list[str]:
         if block.body:
             lines += [block.body, ""]
         if block.dev:
-            lines += [f"*开发者注：{block.dev}*", ""]
+            lines += [f"开发者注：{block.dev}", ""]
     return lines
 
 
@@ -56,7 +56,7 @@ def _render_hero(hero: HeroUpdate) -> list[str]:
     role = f"（{ROLE_CN.get(hero.role, hero.role)}）" if hero.role else ""
     lines: list[str] = [f"### {name}{role}", ""]
     if hero.dev_note:
-        lines += [f"*开发者注：{hero.dev_note}*", ""]
+        lines += [f"开发者注：{hero.dev_note}", ""]
     for g in hero.general:
         lines.append(f"- {_entry_text(g)}")
     if hero.general:
