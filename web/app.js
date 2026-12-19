@@ -220,9 +220,19 @@ function numberify(html) {
   return html.replace(/(\d+(?:\.\d+)?\s*→\s*\d+(?:\.\d+)?)/g, '<span class="num">$1</span>');
 }
 
-function inlineBold(html) {
-  // parser-encoded **bold** markers -> <strong>; runs on already-escaped HTML
-  return html.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+function inlineEmphasis(html) {
+  // Parser-encoded **bold** / *italic* markers -> <strong>/<em>; runs on
+  // already-escaped HTML. Repeating (bounded) handles outer bold around
+  // italic and ***both*** markers. Requiring non-space content keeps literal
+  // arithmetic like "2 * 3 * 4" untouched.
+  let out = String(html);
+  for (let i = 0; i < 8; i++) {
+    const prev = out;
+    out = out.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[^*])\*(?!\s)([^*]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
+    if (out === prev) break;
+  }
+  return out;
 }
 
 // parser-encoded inline media: ![alt](src) images and [text](url) links
@@ -236,16 +246,22 @@ function media(html) {
     if (!/^https:\/\//i.test(url)) return m;
     if (pre.startsWith("!")) {
       // referrerpolicy: the images are hotlinked from Blizzard's CDN
-      return `<img src="${url}" alt="${alt || ""}" loading="lazy" referrerpolicy="no-referrer">`;
+    return `<img src="${url}" alt="${alt || ""}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     }
     return `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   });
 }
 
-// shared post-escape chain: **bold** -> <strong>, [text](url)/![alt](src) ->
-// <a>/<img>, "N → N" -> .num
+// shared post-escape chain: **bold**/*italic* -> <strong>/<em>,
+// [text](url)/![alt](src) -> <a>/<img>, "N → N" -> .num
 function postProcess(html) {
-  return numberify(media(inlineBold(html)));
+  return numberify(media(inlineEmphasis(html)));
+}
+
+// Inline-rich text field (one ability line, timeline record, etc.) rendered
+// from parser output: always escape first, then restore emphasis/media.
+function inlineHtml(text) {
+  return postProcess(esc(text).replace(/\n/g, "<br>"));
 }
 
 function deaccent(s) {
@@ -318,7 +334,7 @@ function renderList(text) {
 // capture-phase error listener installed in installImageFallback(), which keeps
 // the page compatible with a strict Content-Security-Policy.
 function iconImg(path, alt, cls) {
-  return `<img class="${esc(cls || "")}" src="${esc(path)}" alt="${esc(alt || "")}" loading="lazy">`;
+  return `<img class="${esc(cls || "")}" src="${esc(path)}" alt="${esc(alt || "")}" loading="lazy" decoding="async">`;
 }
 
 function heroIconPath(slug) {
@@ -874,8 +890,12 @@ async function initIndex() {
   jumpState.years = new Map();
   jumpState.year = "";
 
-  const data = await fetchJSON("data/patches_index.json");
-  await loadAiIndex();
+  // Both indexes are needed before the first paint; fetch them together so
+  // the 70 KB AI overlay does not add a full round-trip after the main index.
+  const [data] = await Promise.all([
+    fetchJSON("data/patches_index.json"),
+    loadAiIndex(),
+  ]);
   const updated = document.getElementById("updated");
   updated.textContent = fmtDate(data.updated) || "-";
   updated.title = "最新补丁日期（不是抓取时间）";
@@ -1440,9 +1460,15 @@ function mergeEntryRecords(records, pairMap) {
 async function initHero() {
   const slug = new URLSearchParams(location.search).get("slug");
   if (!slug) { location.href = "entries.html"; return; }
+  // Start the auxiliary reads with the hero request instead of waiting for
+  // it and then loading pairing + entries sequentially.  Both promises are
+  // caught here so a fast error return cannot leave an unhandled rejection.
+  const heroPromise = fetchJSON(`data/heroes/${encodeURIComponent(slug)}.json`);
+  const indexPromise = fetchJSON("data/patches_index.json").catch(() => null);
+  const entriesPromise = fetchJSON("data/entries_index.json").catch(() => null);
   let hero;
   try {
-    hero = await fetchJSON(`data/heroes/${encodeURIComponent(slug)}.json`);
+    hero = await heroPromise;
   } catch {
     document.getElementById("hero-name").textContent = "未找到该英雄";
     return;
@@ -1464,16 +1490,20 @@ async function initHero() {
   let patchLinks = {};
   let entryNames = {};
   try {
-    const index = await fetchJSON("data/patches_index.json");
-    pairMap = buildPairMap(index.patches);
-    patchLinks = buildPatchLinkMap(index.patches);
+    const index = await indexPromise;
+    if (index) {
+      pairMap = buildPairMap(index.patches);
+      patchLinks = buildPatchLinkMap(index.patches);
+    }
   } catch { /* no pairing data: keep single-site rows */ }
   // canonical group titles (renamed abilities must not show their 2016 name)
   try {
-    const entries = (await fetchJSON("data/entries_index.json")).entries || [];
-    for (const entry of entries) {
-      const name = entryDisplayName(entry);
-      if (name) entryNames[entry.key] = name;
+    const entriesData = await entriesPromise;
+    if (entriesData) {
+      for (const entry of entriesData.entries || []) {
+        const name = entryDisplayName(entry);
+        if (name) entryNames[entry.key] = name;
+      }
     }
   } catch { /* no entries index: fall back to the record names */ }
   absorbEntrySearchParams();
@@ -1582,23 +1612,23 @@ function entryNode(e, opts = {}) {
     const ul = document.createElement("ul");
     for (const line of lines) {
       const li = document.createElement("li");
-      li.innerHTML = numberify(esc(line));
+      li.innerHTML = inlineHtml(line);
       ul.appendChild(li);
     }
     text.appendChild(ul);
     if (e.lines_cn?.length && e.lines_en?.length) {
       const en = document.createElement("div");
       en.className = "text en-text";
-      en.innerHTML = numberify(esc(e.lines_en.join(" / ")));
+      en.innerHTML = inlineHtml(e.lines_en.join(" / "));
       text.appendChild(en);
     }
   } else {
     const line = e.text_cn || e.text_en || "";
-    text.innerHTML = numberify(esc(line));
+    text.innerHTML = inlineHtml(line);
     if (e.text_cn && e.text_en && e.text_cn !== e.text_en) {
       const en = document.createElement("div");
       en.className = "text en-text";
-      en.innerHTML = numberify(esc(e.text_en));
+      en.innerHTML = inlineHtml(e.text_en);
       text.appendChild(en);
     }
   }
@@ -1653,9 +1683,19 @@ async function initEntry() {
   if (!slug || !key) { location.href = "entries.html"; return; }
   absorbEntrySearchParams();
 
+  // One request waterfall instead of three: the hero JSON, auxiliary indexes
+  // and icon manifest do not depend on each other.  Failure handling keeps
+  // the existing independent degradation (missing icons / no badges etc.).
+  const heroPromise = fetchJSON(`data/heroes/${encodeURIComponent(slug)}.json`);
+  const auxPromise = Promise.all([
+    fetchJSON("data/official_edits.json"),
+    fetchJSON("data/patches_index.json"),
+    fetchJSON("data/entries_index.json").catch(() => ({ entries: [] })),
+  ]).catch(() => null);
+  const iconsPromise = loadHeroIconSet();
   let hero;
   try {
-    hero = await fetchJSON(`data/heroes/${encodeURIComponent(slug)}.json`);
+    hero = await heroPromise;
   } catch {
     document.getElementById("entry-name").textContent = "未找到该词条";
     return;
@@ -1663,14 +1703,10 @@ async function initEntry() {
   let edits = { edits: {} };
   let patches = { patches: [] };
   let index = { entries: [] };
-  try {
-    [edits, patches, index] = await Promise.all([
-      fetchJSON("data/official_edits.json"),
-      fetchJSON("data/patches_index.json"),
-      fetchJSON("data/entries_index.json").catch(() => ({ entries: [] })),
-    ]);
-  } catch { /* auxiliary data missing: degrade to no badges / no patch links */ }
-  await loadHeroIconSet();
+  const aux = await auxPromise;
+  if (aux) [edits, patches, index] = aux;
+  // aux missing: default empties degrade to no badges / no patch links
+  await iconsPromise;
   const editsByPatch = edits.edits || {};
   const patchLinks = buildPatchLinkMap(patches.patches);
   const indexEntry = (index.entries || []).find((e) => e.key === key) || null;
@@ -1960,7 +1996,12 @@ async function initPatch() {
   const lang = langParam === "en" || langParam === "ai" ? langParam : "cn";
   if (!id) { location.href = "index.html"; return; }
 
-  const index = await fetchJSON("data/patches_index.json");
+  // The AI overlay only adds a language button; it is independent of the
+  // main index, so resolve both together before looking up the patch meta.
+  const [index] = await Promise.all([
+    fetchJSON("data/patches_index.json"),
+    loadAiIndex(),
+  ]);
   const meta = index.patches.find((p) => p.id === id);
   if (!meta) {
     document.getElementById("patch-title").textContent = "未找到该补丁";
@@ -1968,7 +2009,6 @@ async function initPatch() {
     return;
   }
 
-  await loadAiIndex();
   const ai = aiFor(meta);
   const sites = meta.sites || [];
   const langs = sites.slice().sort((a, b) => (a === "cn" ? -1 : 1));
@@ -2019,6 +2059,10 @@ async function initPatch() {
     ? (ai && ai.ai_patch_id)
     : (active === "en" ? meta.patch_id_en : meta.patch_id_cn);
   const file = active === "ai" && ai ? `${AI_BASE}${ai.file}` : patchFileFor(patchId, active);
+  // Both are optional and independent of the body: overlap them with the
+  // archive JSON request instead of adding two more serial round-trips.
+  const iconsPromise = loadHeroIconSet();
+  const editsPromise = fetchJSON("data/official_edits.json").catch(() => ({}));
   let patch;
   try {
     if (!file) throw new Error(`无法识别的补丁编号：${patchId || "(缺失)"}`);
@@ -2039,12 +2083,12 @@ async function initPatch() {
 
   document.getElementById("patch-title").textContent = patch.title;
   setPatchMeta(`${titleOf(patch)}${active === "ai" ? "（AI翻译）" : ""}`);
-  await loadHeroIconSet();
+  await iconsPromise;
 
   // official post-publication edits badge
   let editsByPatch = {};
   try {
-    editsByPatch = (await fetchJSON("data/official_edits.json")).edits || {};
+    editsByPatch = (await editsPromise).edits || {};
   } catch { /* official_edits.json missing: skip badge */ }
   const editEvents = (editsByPatch[meta.patch_id_en] || []).concat(editsByPatch[meta.patch_id_cn] || []);
   if (editEvents.length) {
@@ -2096,7 +2140,7 @@ async function initPatch() {
         const fig = document.createElement("figure");
         // map asset keys are patch/section/map scoped (a patch can hold several
         // map sections whose image indices restart at 0)
-        fig.innerHTML = `<img src="assets/maps/${esc(patch.id)}/s${esc(secIdx)}/${esc(mi)}-${side}.png" alt="${esc(mapTitle || label)}" loading="lazy"><figcaption>${esc(label)}</figcaption>`;
+        fig.innerHTML = `<img src="assets/maps/${esc(patch.id)}/s${esc(secIdx)}/${esc(mi)}-${side}.png" alt="${esc(mapTitle || label)}" loading="lazy" decoding="async"><figcaption>${esc(label)}</figcaption>`;
         cmp.appendChild(fig);
       }
       mc.appendChild(cmp);
@@ -2168,7 +2212,7 @@ function heroBlock(hero) {
     const ul = document.createElement("ul");
     ul.className = "change-list";
     const li = document.createElement("li");
-    li.innerHTML = numberify(esc(text));
+    li.innerHTML = inlineHtml(text);
     ul.appendChild(li);
     block.appendChild(ul);
   }
@@ -2189,7 +2233,7 @@ function heroBlock(hero) {
       ul.className = "change-list";
       for (const line of lines) {
         const li = document.createElement("li");
-        li.innerHTML = numberify(esc(line));
+      li.innerHTML = inlineHtml(line);
         ul.appendChild(li);
       }
       p.appendChild(ul);
@@ -2232,7 +2276,7 @@ function heroBlock(hero) {
       ul.className = "change-list";
       for (const line of lines) {
         const li = document.createElement("li");
-        li.innerHTML = numberify(esc(line));
+        li.innerHTML = inlineHtml(line);
         ul.appendChild(li);
       }
       p.appendChild(ul);
@@ -2250,7 +2294,7 @@ function heroBlock(hero) {
       ul.className = "change-list";
       for (const change of changes) {
         const li = document.createElement("li");
-        li.innerHTML = numberify(esc(change.text_cn || change.text_en || ""));
+        li.innerHTML = inlineHtml(change.text_cn || change.text_en || "");
         ul.appendChild(li);
       }
       a.appendChild(ul);

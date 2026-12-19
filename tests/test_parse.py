@@ -288,6 +288,68 @@ def test_inline_strong_emphasis_boundaries():
     assert inline("a ** literal") == "a ** literal"  # bare asterisks untouched
 
 
+def test_inline_italic_emphasis_encoded():
+    """<em>/<i> is preserved as *italic* (nested with bold when needed), so
+    official formatting survives parsing, Markdown export and web rendering."""
+    from bs4 import BeautifulSoup
+
+    from ow2_patch.parse import _inline_text
+
+    def inline(html):
+        return _inline_text(BeautifulSoup(f"<p>{html}</p>", "lxml").find("p"))
+
+    assert inline("<em>italic</em> text") == "*italic* text"
+    assert inline("<i>italic</i> text") == "*italic* text"
+    assert inline("pre <em>middle</em> post") == "pre *middle* post"
+    assert inline("<em><strong>both</strong></em>") == "***both***"
+    assert inline("<strong><em>both</em></strong>") == "***both***"
+    assert inline("<strong>a <em>nested</em> b</strong>") == "**a *nested* b**"
+    assert inline("<em> text </em>") == "*text*"  # spaces belong outside markers
+    assert inline("2 * 3 * 4") == "2 * 3 * 4"  # literal arithmetic untouched
+
+
+def test_en_2026_12_18_italic_junker_queen_change_preserved():
+    """Regression: the last change in the official Dec 18 2026 EN notes is
+    italicised (it applies to both 5v5 and 6v6). The final Junker Queen block
+    must keep the Carnage line's emphasis markers, not flatten it to plain text."""
+    patches = load("en_2026_12_18.html", "en")
+    assert [p.id for p in patches] == ["en-2026-12-18-1"]
+    p = patches[0]
+    assert p.title == "Overwatch Retail Patch Notes – December 18, 2026"
+    assert [s.title for s in p.sections][-2:] == ["5v5 Hero Updates", "Tank"]
+
+    last = p.sections[-1]
+    assert [h.name_en for h in last.heroes] == ["Junker Queen"]
+    heroic = last.heroes[0]
+    carnage = next(a for a in heroic.abilities if a.name_en == "Carnage")
+    assert [c.text_en for c in carnage.changes] == [
+        "*Cooldown increased from 7 to 9 seconds.*"]
+    # the marker must not interfere with numeric extraction
+    assert (carnage.changes[0].before, carnage.changes[0].after) == (7, 9)
+    # the same change in the earlier 6v6 block is plain, so stays unmarked
+    jq6 = next(h for s in p.sections for h in s.heroes
+               if h.name_en == "Junker Queen" and any(a.name_en == "Carnage" for a in h.abilities))
+    assert jq6.abilities[-1].changes[0].text_en == "Cooldown increased from 7 to 9 seconds."
+
+
+def test_en_2026_12_17_technical_test_notes_preserved():
+    """Official non-retail notes are archive content too: the Dec 17 Technical
+    Test post keeps its title, all three intro paragraphs and key details."""
+    patches = load("en_2026_12_17_tech.html", "en")
+    assert [p.id for p in patches] == ["en-2026-12-17-1"]
+    p = patches[0]
+    assert p.title == "Technical Test Notes – December 17, 2026"
+    assert [s.title for s in p.sections] == ["About this Technical Test"]
+    section = p.sections[0]
+    assert section.type == "generic_update"
+    desc = section.description or ""
+    assert len(desc.split("\n\n")) == 3  # every official paragraph survives
+    assert "DirectX-11-related updates" in desc
+    assert "Overwatch Technical Test" in desc
+    assert "the Bug Reports section of the forums" in desc
+    assert desc.endswith("Thanks for helping us make a great game!")
+
+
 def test_inline_links_and_images_encoded():
     """<a href> becomes [text](url) and <img> ![alt](src) — https only; the
     _text chain stays flat (links/banners are rich-text-only)."""

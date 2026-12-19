@@ -132,6 +132,14 @@ const run = new Function(
     return n;
   };
   try {
+    // Parser-encoded inline emphasis: italic is restored alongside bold, nested
+    // pairs resolve, literal arithmetic asterisks stay untouched, and text is
+    // still escaped before markup is injected.
+    results.emphasisItalic = inlineEmphasis("Cooldown *increased* now") === "Cooldown <em>increased</em> now";
+    results.emphasisBoth = inlineEmphasis("***both***") === "<em><strong>both</strong></em>";
+    results.emphasisNested = inlineEmphasis("**a *nested* b**") === "<strong>a <em>nested</em> b</strong>";
+    results.emphasisLiteral = inlineEmphasis("2 * 3 * 4") === "2 * 3 * 4";
+    results.emphasisEscaped = inlineHtml("*x* <script>") === "<em>x</em> &lt;script&gt;";
     await initIndex();
     let patchEntries = 0;
     for (const year of document.getElementById("patch-list").children) {
@@ -786,6 +794,11 @@ const run = new Function(
     if (!results.entryHasBilingualText) fail.push("entry merged bilingual text missing");
     // card count (index changes) and detail rows must agree
     if (results.entryMergedCount !== "17") fail.push("entry merged count=" + results.entryMergedCount);
+    if (!results.emphasisItalic) fail.push("italic emphasis marker not rendered");
+    if (!results.emphasisBoth) fail.push("nested bold+italic emphasis not rendered");
+    if (!results.emphasisNested) fail.push("italic nested inside bold not rendered");
+    if (!results.emphasisLiteral) fail.push("literal arithmetic asterisks changed");
+    if (!results.emphasisEscaped) fail.push("emphasis rendering broke HTML escaping");
     if (results.heroEntryCards !== EXPECT.heroEntryCards) fail.push("hero entry cards=" + results.heroEntryCards + " expected=" + EXPECT.heroEntryCards);
     if (results.langButtons !== 2) fail.push("langButtons=" + results.langButtons);
     if (results.aiLangButtons !== 2) fail.push("aiLangButtons=" + results.aiLangButtons);

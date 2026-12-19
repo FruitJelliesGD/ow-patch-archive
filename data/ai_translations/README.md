@@ -7,7 +7,7 @@
 
 ## 免责声明
 
-- 译文由 OpenAI 兼容接口（DeepSeek）按 `overwatch-patch-translation` 技能生成：技能快照在 `skill/`（`VERSION` 记录版本，当前 v7.16）；已回填的 288 篇是 v7.6 产出，未重译。实际模型与技能版本记录在每个文件的 `translation.model` / `translation.skill`。
+- 译文由 OpenAI 兼容接口（DeepSeek）按 `overwatch-patch-translation` 技能生成：技能快照在 `skill/`（`VERSION` 记录版本，当前 v7.19）；已回填的 288 篇是 v7.6 产出，未重译。实际模型与技能版本记录在每个文件的 `translation.model` / `translation.skill`。
 - **不是官方中文**；内容、数值、语气均可能与官方原文有出入。以 `source_patch_id` 指向的英文原文为准。
 - 文件里的 `translation.status` 为 `draft`，表示尚未人工复核。
 
@@ -93,6 +93,9 @@ python -c "import json,pathlib;p=pathlib.Path('守望先锋日志监控/data/ai_
 
 `VERSION` 必须与 `overwatch_terms.json` 的 `version` 一致（`tests/test_ai_translations.py` 会校验）。
 新译文的 `translation.skill` 由 `VERSION` 动态生成，历史译文保留生成时的版本号。
+
+> 2026-12-06 已按上面的命令把快照同步到上游 v7.19（含新英雄哈德逊 Hudson 12 条词条，
+> 以及 v7.17 角斗领域异能、v7.18 审查条目）。后续技能更新仍按同一流程同步。
 
 ## 新增一篇
 

@@ -76,11 +76,29 @@ def test_seq_only_matches_exact():
     assert "en-2025-06-27-2" in result.unpaired_en
 
 
+def test_technical_test_note_does_not_steal_retail_translation():
+    """Regression for the Dec 2026 notes: the EN Dec 17 page carries both a
+    Technical Test post (seq 1) and a retail hotfix (seq 2); CN's Dec 18
+    translation belongs to the retail hotfix, not to the same-day test note."""
+    en = [
+        make_patch("en", "2026-12-17", 1, "Technical Test Notes – December 17, 2026"),
+        make_patch("en", "2026-12-17", 2, "Overwatch Retail Patch Notes – December 17, 2026"),
+    ]
+    cn = [make_patch("cn", "2026-12-18", 1, "《守望先锋》补丁说明——2026年12月18日")]
+    result = pair_patches(en, cn)
+
+    assert len(result.pairs) == 1
+    assert result.pairs[0]["en"]["patch_id"] == "en-2026-12-17-2"
+    assert result.pairs[0]["cn"]["patch_id"] == "cn-2026-12-18-1"
+    assert result.unpaired_en == ["en-2026-12-17-1"]
+    assert result.unpaired_cn == []
+
+
 def test_real_data_pairing_invariants():
     en, cn = patch_meta_from_manifest(DATA)
-    # 2026-11-19 快照：353 EN（新增 en-2026-11-05-1 / en-2026-11-16-1）/ 65 CN
-    # （新增 cn-2026-11-06-1 / cn-2026-11-17-1；CN 站通常晚一天发布）
-    assert len(en) == 353 and len(cn) == 65
+    # 2026-12-19 快照：359 EN（新增 6 条 12 月补丁）/ 68 CN（新增 3 条；
+    # CN 站通常晚一天发布）
+    assert len(en) == 359 and len(cn) == 68
     result = pair_patches(en, cn)
     assert len(result.pairs) >= 45, f"only {len(result.pairs)} pairs"
     # every CN patch appears at most once across pairs + unpaired
@@ -151,7 +169,7 @@ def test_real_patches_index_categories_invariants():
     # OW1 arcade/event seasons must NOT be tagged as 新赛季 (scope guard holds)
     assert "season" not in by_id["en-2021-09-07-1"]["categories"]  # Lockout Elimination S4
     assert "season" not in by_id["en-2021-12-16-1"]["categories"]  # No Limits S2
-    assert sum("season" in p.get("categories", []) for p in index["patches"]) == 28
+    assert sum("season" in p.get("categories", []) for p in index["patches"]) == 29
     # crossover: 13 rule-tagged (X-brand section/block titles) + 2 manual
     # overrides (Diablo, BlizzCon — description-only)
     for xid in ("en-2018-01-30-1", "en-2019-10-24-1", "en-2023-03-07-1",
@@ -181,7 +199,7 @@ def test_real_patches_index_categories_invariants():
         key: sum(key in p.get("categories", []) for p in index["patches"])
         for key in ("hero_trial", "ptr", "stadium", "workshop")
     }
-    assert counts == {"hero_trial": 5, "ptr": 2, "stadium": 59, "workshop": 56}
+    assert counts == {"hero_trial": 5, "ptr": 2, "stadium": 60, "workshop": 56}
     assert all(isinstance(p.get("categories"), list) for p in index["patches"])
     assert all("content_qp_hacked" not in p for p in index["patches"])
 
@@ -613,8 +631,14 @@ def test_real_data_pairing_signature_invariants():
     en, cn = patch_meta_from_manifest(DATA)
     old = pair_patches(en, cn)
     new = pair_patches(en, cn, data_dir=DATA)
-    assert len(new.pairs) == len(old.pairs) == 65  # max cardinality preserved (2026-11-19 snapshot)
+    assert len(new.pairs) == len(old.pairs) == 68  # max cardinality preserved (2026-12-19 snapshot)
     by_en = {p["en"]["patch_id"]: p["cn"]["patch_id"] for p in new.pairs}
+    # Dec 2026: EN Dec 17 has a Technical Test (seq 1) and a retail hotfix
+    # (seq 2); CN Dec 18 belongs to the retail hotfix. The test note stays
+    # unpaired instead of stealing the translation.
+    assert by_en["en-2026-12-17-2"] == "cn-2026-12-18-1"
+    assert "en-2026-12-17-1" not in by_en and "en-2026-12-17-1" in new.unpaired_en
+    assert by_en["en-2026-12-08-1"] == "cn-2026-12-09-1"
     # 2026-08-19/20 regression fixed
     assert by_en["en-2026-08-19-1"] == "cn-2026-08-20-1"
     assert "en-2026-08-20-1" not in by_en and "en-2026-08-20-1" in new.unpaired_en

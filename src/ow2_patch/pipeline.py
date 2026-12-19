@@ -209,7 +209,8 @@ def regenerate_all(data_dir: pathlib.Path) -> None:
     resolver = NameResolver(data_dir / "names.json")
     for site_dir in ("en", "cn"):
         for patch_file in (data_dir / "patches" / site_dir).glob("*.json"):
-            data = json.loads(patch_file.read_text(encoding="utf-8"))
+            raw = patch_file.read_text(encoding="utf-8")
+            data = json.loads(raw)
             reclassify_patch_dict(data)
             split_merged_perk_general(data)
             for section in data.get("sections", []):
@@ -218,7 +219,12 @@ def regenerate_all(data_dir: pathlib.Path) -> None:
                         for change in ability.get("changes", []):
                             apply_extraction(change)
             _reenrich_dict(data, resolver)
-            patch_file.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+            # Rebuilds are normally idempotent.  Serializing the whole archive
+            # and writing identical bytes back again dirtied mtimes and made
+            # every incremental monitor run pay for hundreds of no-op writes.
+            encoded = json.dumps(data, ensure_ascii=False, indent=1)
+            if encoded != raw:
+                patch_file.write_text(encoded, encoding="utf-8")
 
     en, cn = patch_meta_from_manifest(data_dir)
     pair_result = pair_patches(en, cn, data_dir=data_dir)
@@ -231,10 +237,13 @@ def regenerate_all(data_dir: pathlib.Path) -> None:
     # attribution moves general lines into abilities/perks (needs the ability map)
     for site_dir in ("en", "cn"):
         for patch_file in (data_dir / "patches" / site_dir).glob("*.json"):
-            data = json.loads(patch_file.read_text(encoding="utf-8"))
+            raw = patch_file.read_text(encoding="utf-8")
+            data = json.loads(raw)
             classify_general(data, resolver, ability_map)
             fix_hash_slugs(data, resolver, ability_map)
-            patch_file.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+            encoded = json.dumps(data, ensure_ascii=False, indent=1)
+            if encoded != raw:
+                patch_file.write_text(encoded, encoding="utf-8")
 
     # map reflects the post-attribution data (bracket-attached abilities included)
     ability_map = build_ability_map(data_dir, pair_result.pairs, resolver)

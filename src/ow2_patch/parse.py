@@ -569,7 +569,10 @@ def _parse_ability(ab_div: Tag, site: str) -> AbilityUpdate:
     detail = ab_div.select_one(".PatchNotesAbilityUpdate-detailList")
     if detail:
         for li in detail.find_all("li"):
-            text = _text(li)
+            # Keep inline emphasis markers (e.g. the italic "applies to both
+            # 5v5 and 6v6" changes) while ordinary lines stay single-line and
+            # otherwise identical to the old flat-text extraction.
+            text = _inline_flat(li)
             if not text:
                 continue
             change = Change(**{f"text_{site}": text})
@@ -681,17 +684,27 @@ def _inline_text(el) -> str:
     return _normalize_inline(_inline_raw(el))
 
 
-def _inline_raw(el, in_strong: bool = False) -> str:
+def _inline_flat(el) -> str:
+    """Inline content with emphasis markers kept but whitespace flattened."""
+    return _normalize_text(_inline_raw(el))
+
+
+def _inline_raw(el, in_strong: bool = False, in_italic: bool = False) -> str:
     """Concatenate inline content verbatim (spaces between adjacent fragments
     are preserved here; normalization happens once at the top level).
 
-    <strong>/<b> emphasis is encoded as markdown-style **bold**, <a href> as
-    [text](url) and <img> as ![alt](src) (https only) so the web renderer and
-    the markdown archive can both restore them. Nested emphasis keeps only the
-    outer pair of markers.
+    <strong>/<b> emphasis is encoded as markdown-style **bold**, <em>/<i> as
+    *italic*, <a href> as [text](url) and <img> as ![alt](src) (https only)
+    so the web renderer and the markdown archive can both restore them.
+    Nested emphasis of the same kind keeps only one pair of markers; bold and
+    italic can nest (e.g. ***both***).
     """
-    if isinstance(el, Tag) and el.name in ("strong", "b") and not in_strong:
-        return "**" + _inline_raw(el, True) + "**"
+    wrap_strong = isinstance(el, Tag) and el.name in ("strong", "b") and not in_strong
+    wrap_italic = isinstance(el, Tag) and el.name in ("em", "i") and not in_italic
+    if wrap_strong:
+        in_strong = True
+    if wrap_italic:
+        in_italic = True
     parts = []
     for node in el.children:
         if isinstance(node, NavigableString):
@@ -710,15 +723,27 @@ def _inline_raw(el, in_strong: bool = False) -> str:
             elif name == "a":
                 href = node.get("href")
                 if href and re.match(r"https?://", href):
-                    parts.append(f"[{_inline_raw(node, in_strong)}]({href})")
+                    parts.append(f"[{_inline_raw(node, in_strong, in_italic)}]({href})")
                 else:
-                    parts.append(_inline_raw(node, in_strong))
-            elif name in ("strong", "b"):
-                marker = "" if in_strong else "**"
-                parts.append(marker + _inline_raw(node, True) + marker)
+                    parts.append(_inline_raw(node, in_strong, in_italic))
+            elif name in ("strong", "b", "em", "i"):
+                # The recursive call detects the wrapper from node.name and
+                # the current flags, so same-kind nesting adds only one pair.
+                parts.append(_inline_raw(node, in_strong, in_italic))
             else:
-                parts.append(_inline_raw(node, in_strong))
-    return "".join(parts)
+                parts.append(_inline_raw(node, in_strong, in_italic))
+    text = "".join(parts)
+    if wrap_strong:
+        text = "**" + text + "**"
+    if wrap_italic:
+        # Whitespace belongs outside the markers: CommonMark does not treat
+        # "* text *" as emphasis, and our web renderer uses the same rule.
+        core = text.strip()
+        if core:
+            start = len(text) - len(text.lstrip())
+            end = len(text.rstrip())
+            text = text[:start] + "*" + text[start:end] + "*" + text[end:]
+    return text
 
 
 def _normalize_inline(text: str) -> str:

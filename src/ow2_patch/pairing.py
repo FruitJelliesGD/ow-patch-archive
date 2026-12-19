@@ -24,6 +24,37 @@ _MONTHS = {
 }
 _EN_TITLE_DATE_RE = re.compile(r"([A-Z][a-z]{2,8})\s+(\d{1,2}),\s*(\d{4})")
 _CN_TITLE_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
+_TECHNICAL_TEST_TITLE_RE = re.compile(r"Technical Test Notes|技术测试", re.I)
+
+
+def _pair_title_kind(title: str) -> str:
+    """Coarse note family used to stop cross-family date/title coincidences.
+
+    Technical Test posts share a date with a same-day retail hotfix but have
+    no CN translation of their own; without this guard the date-only matcher
+    can attach the CN retail patch to the EN Technical Test post instead of
+    its real EN retail partner.
+    """
+    return "technical_test" if _TECHNICAL_TEST_TITLE_RE.search(title or "") else "retail"
+
+
+def _family_seqs(patches: list[dict]) -> dict[str, int]:
+    """Sequence numbers within one site/date/note-family group.
+
+    An EN Technical Test numbered seq=1 on the same day must not push the real
+    retail note to an unmatchable seq=2: CN publishes only the retail note, a
+    day later. Ranking within each family restores its intended seq=1 while
+    keeping the existing exact-match semantics for genuine same-day multiples.
+    """
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    for p in patches:
+        key = (p["site"], p["date"], _pair_title_kind(p["title"]))
+        groups.setdefault(key, []).append(p)
+    ranks: dict[str, int] = {}
+    for group in groups.values():
+        for rank, p in enumerate(sorted(group, key=lambda item: item["seq"]), start=1):
+            ranks[p["patch_id"]] = rank
+    return ranks
 
 # signature mismatch penalty: larger than any date-based weight (~20M) so a
 # same-content 1-day-lag candidate always beats a same-day different page
@@ -194,6 +225,8 @@ def pair_patches(en: list[dict], cn: list[dict],
     result = PairResult()
     used_en: set[str] = set()
     used_cn: set[str] = set()
+    en_seq = _family_seqs(en)
+    cn_seq = _family_seqs(cn)
 
     src = 0
     cn_nodes = list(range(1, len(cn) + 1))
@@ -208,14 +241,19 @@ def pair_patches(en: list[dict], cn: list[dict],
     edges: dict[tuple[int, int], tuple[dict, dict]] = {}
     for i, q in enumerate(cn, start=1):
         for j, p in enumerate(en, start=1):
-            exact = (p["date"], p["seq"]) == (q["date"], q["seq"])
-            if not exact and (p["seq"] != 1 or q["seq"] != 1):
+            exact = (p["date"], en_seq[p["patch_id"]]) == (q["date"], cn_seq[q["patch_id"]])
+            if not exact and (en_seq[p["patch_id"]] != 1 or cn_seq[q["patch_id"]] != 1):
                 continue
             anchor_diff = abs(_day_diff(p["date"], q["date"]))
             title_diff = 99
             if p["title_date"] and q["title_date"]:
                 title_diff = abs(_day_diff(p["title_date"], q["title_date"]))
             if min(anchor_diff, title_diff) > 1:
+                continue
+            # Never trade a non-retail post (e.g. an EN Technical Test note)
+            # for a same-day/tomorrow retail translation just to keep cardinality:
+            # the two are different publications even when dates line up.
+            if _pair_title_kind(p["title"]) != _pair_title_kind(q["title"]):
                 continue
             # lexicographic weight; en date breaks ties deterministically
             weight = (min(anchor_diff, title_diff) * 1000
@@ -338,6 +376,35 @@ def _content_strings(data: dict) -> list[str]:
     return out
 
 
+def _patch_path(data_dir: pathlib.Path, patch_id: str) -> pathlib.Path:
+    """Path of a stored patch identified by its ``{site}-YYYY-MM-DD-N`` id."""
+    site = patch_id.split("-", 1)[0]
+    parts = patch_id.split("-")
+    return data_dir / "patches" / site / f"{'-'.join(parts[1:4])}-{parts[4]}.json"
+
+
+def _load_patch_dicts(data_dir: pathlib.Path) -> dict[pathlib.Path, dict]:
+    """Load every stored patch once for an index build.
+
+    ``build_patches_index`` needs the same patch bodies several times: for
+    structural hero mentions, for category/content-size calculations and for
+    the index rows themselves.  Parsing the full archive for each pass was the
+    dominant cost of ``regenerate_all``; one map keeps those consumers in sync
+    and avoids the repeated disk reads + JSON decoding.
+
+    Missing files are tolerated exactly like the previous per-pass loader.
+    Paths stay the keys so a patch id lookup never depends on glob order.
+    """
+    loaded: dict[pathlib.Path, dict] = {}
+    for site_dir in ("en", "cn"):
+        for patch_file in sorted((data_dir / "patches" / site_dir).glob("*.json")):
+            try:
+                loaded[patch_file] = json.loads(patch_file.read_text(encoding="utf-8"))
+            except OSError:
+                continue
+    return loaded
+
+
 
 # structural new_hero signal: a hero is "introduced" by the patch that holds
 # its earliest balance record, provided no earlier patch's content mentions the
@@ -346,7 +413,11 @@ def _content_strings(data: dict) -> list[str]:
 _STRUCTURAL_ERA_START = "2022-06-01"
 
 
-def _build_structural_maps(data_dir: pathlib.Path) -> tuple[dict[str, str], dict[str, str]]:
+def _build_structural_maps(
+    data_dir: pathlib.Path,
+    patches: list[dict] | None = None,
+    contents: list[tuple[str, list[str]]] | None = None,
+) -> tuple[dict[str, str], dict[str, str]]:
     """Earliest balance-record date and first content-mention date per hero
     slug, computed from the patch files directly — NOT the heroes/*.json
     artifacts (build_patches_index runs before build_hero_files, so the
@@ -356,38 +427,51 @@ def _build_structural_maps(data_dir: pathlib.Path) -> tuple[dict[str, str], dict
     adventure, domina ⊂ dominated); CN names as substrings."""
     from .pipeline import _has_cjk
 
+    if patches is None:
+        patches = list(_load_patch_dicts(data_dir).values())
+
     earliest: dict[str, str] = {}
     name_slugs: dict[str, str] = {}
-    content: list[tuple[str, list[str]]] = []
-    for site_dir in ("en", "cn"):
-        for patch_file in (data_dir / "patches" / site_dir).glob("*.json"):
-            try:
-                data = json.loads(patch_file.read_text(encoding="utf-8"))
-            except OSError:
-                continue
-            date = data.get("date", "")
-            for section in data.get("sections", []):
-                for hero in section.get("heroes", []):
-                    if not hero.get("slug") or not _is_balance_hero(hero):
-                        continue
-                    for name in (hero.get("name_en"), hero.get("name_cn")):
-                        if name:
-                            name_slugs.setdefault(name, hero["slug"])
-                    if _hero_has_changes(hero, include_stadium=False):
-                        # min, not setdefault: glob order is unspecified and a
-                        # backfilled file must not corrupt the earliest date
-                        earliest[hero["slug"]] = min(earliest.get(hero["slug"]) or date, date)
-            content.append((date, _content_strings(data)))
+    for data in patches:
+        date = data.get("date", "")
+        for section in data.get("sections", []):
+            for hero in section.get("heroes", []):
+                if not hero.get("slug") or not _is_balance_hero(hero):
+                    continue
+                for name in (hero.get("name_en"), hero.get("name_cn")):
+                    if name:
+                        name_slugs.setdefault(name, hero["slug"])
+                if _hero_has_changes(hero, include_stadium=False):
+                    # min, not setdefault: glob order is unspecified and a
+                    # backfilled file must not corrupt the earliest date
+                    earliest[hero["slug"]] = min(earliest.get(hero["slug"]) or date, date)
+
+    if contents is None:
+        contents = [(data.get("date", ""), _content_strings(data)) for data in patches]
+
+    # Group the extracted strings by date, then scan dates in chronological
+    # order and stop at the first hit per name.  Previously every name was
+    # tested against every string of every patch (millions of regex calls).
+    # A joining newline is a non-word character, so the ASCII word-bounded
+    # regex behaves exactly as it did per string; CJK names remain plain
+    # substring searches.  Case-folded membership is only a cheap prefilter:
+    # the actual regex still decides boundary matches, so e.g. "adventure"
+    # can never count as a mention of "Venture".
+    by_date: dict[str, list[str]] = {}
+    for date, strings in contents:
+        by_date.setdefault(date, []).extend(strings)
+    corpora = sorted((date, "\n".join(strings)) for date, strings in by_date.items())
+    folded = [(date, text.casefold(), text) for date, text in corpora]
 
     mention: dict[str, str] = {}
     for name, slug in name_slugs.items():
         if _has_cjk(name):
-            hit = min((d for d, strings in content if any(name in s for s in strings)),
-                      default=None)
+            hit = next((d for d, _lower, text in folded if name in text), None)
         else:
             rx = re.compile(rf"\b{re.escape(name)}\b", re.I)
-            hit = min((d for d, strings in content if any(rx.search(s) for s in strings)),
-                      default=None)
+            needle = name.casefold()
+            hit = next((d for d, lower, text in folded
+                        if needle in lower and rx.search(text)), None)
         if hit:
             mention[slug] = min(mention.get(slug) or hit, hit)
     return earliest, mention
@@ -473,16 +557,15 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
     )
 
     overrides = _load_manual_categories(data_dir)
-    earliest, mention = _build_structural_maps(data_dir)
+    loaded = _load_patch_dicts(data_dir)
+    contents_by_path = {path: _content_strings(data) for path, data in loaded.items()}
+    contents = [(data.get("date", ""), contents_by_path[path])
+                for path, data in loaded.items()]
+    earliest, mention = _build_structural_maps(
+        data_dir, patches=list(loaded.values()), contents=contents)
 
     def _load_patch(patch_id: str) -> dict:
-        site = patch_id.split("-", 1)[0]
-        parts = patch_id.split("-")
-        path = data_dir / "patches" / site / f"{'-'.join(parts[1:4])}-{parts[4]}.json"
-        try:
-            return json.loads(path.read_text(encoding="utf-8"))
-        except OSError:
-            return {}
+        return loaded.get(_patch_path(data_dir, patch_id), {})
 
     def _section_titles(data: dict) -> list[str]:
         return [s.get("title") or "" for s in data.get("sections", [])]
@@ -501,7 +584,7 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
             return 0
         return walk(data.get("sections")) + walk(data.get("raw_text") or "")
 
-    def _patch_context(data: dict) -> PatchContext:
+    def _patch_context(data: dict, all_strings: list[str] | None = None) -> PatchContext:
         sections: list[SectionContext] = []
         for s in data.get("sections", []):
             heroes = [HeroContext(
@@ -520,13 +603,16 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
             title=data.get("title") or "",
             first_section=next((t for t in titles if t), ""),
             sections=sections,
-            all_strings=_content_strings(data))
+            all_strings=_content_strings(data) if all_strings is None else all_strings)
 
-    def _patch_categories(data: dict) -> list[str]:
-        return categorize_patch(_patch_context(data))
+    def _patch_categories(data: dict, all_strings: list[str] | None = None) -> list[str]:
+        return categorize_patch(_patch_context(data, all_strings))
 
-    def _entry_categories(entry_id: str, date: str, en_data: dict, cn_data: dict) -> list[str]:
-        cats = set(_patch_categories(en_data)) | set(_patch_categories(cn_data))
+    def _entry_categories(entry_id: str, date: str, en_data: dict, cn_data: dict,
+                          en_strings: list[str] | None = None,
+                          cn_strings: list[str] | None = None) -> list[str]:
+        cats = (set(_patch_categories(en_data, en_strings))
+                | set(_patch_categories(cn_data, cn_strings)))
         if _structural_new_hero(date, en_data, cn_data, earliest, mention):
             cats.add("new_hero")
         cats.update(overrides.get(entry_id, []))
@@ -540,6 +626,8 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
 
     index: list[dict] = []
     for pair in result.pairs:
+        en_path = _patch_path(data_dir, pair["en"]["patch_id"])
+        cn_path = _patch_path(data_dir, pair["cn"]["patch_id"])
         en_data = _load_patch(pair["en"]["patch_id"])
         cn_data = _load_patch(pair["cn"]["patch_id"])
         en_titles = _section_titles(en_data)
@@ -556,7 +644,9 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
             "sites": ["en", "cn"],
             "patch_id_en": pair["en"]["patch_id"], "patch_id_cn": pair["cn"]["patch_id"],
             "mode": mode,
-            "categories": _entry_categories(pair["id"], pair["date"], en_data, cn_data),
+            "categories": _entry_categories(
+                pair["id"], pair["date"], en_data, cn_data,
+                contents_by_path.get(en_path), contents_by_path.get(cn_path)),
             "has_hero_changes": _has_hero_changes(en_data) or _has_hero_changes(cn_data),
         })
     for patch_id in result.unpaired_en + result.unpaired_cn:
@@ -565,6 +655,7 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
         date_str = "-".join(parts[1:4])
         seq = parts[4]
         meta = _load_patch(patch_id)
+        meta_path = _patch_path(data_dir, patch_id)
         titles = _section_titles(meta)
         first_section = _first_section(titles)
         chars = _content_chars(meta)
@@ -582,23 +673,29 @@ def build_patches_index(data_dir: pathlib.Path, result: PairResult) -> None:
             "patch_id_en": patch_id if site == "en" else None,
             "patch_id_cn": patch_id if site == "cn" else None,
             "mode": patch_mode_with_sections(meta["title"], titles),
-            "categories": _entry_categories(patch_id, date_str, meta, {}),
+            "categories": _entry_categories(
+                patch_id, date_str, meta, {}, contents_by_path.get(meta_path), []),
             "has_hero_changes": _has_hero_changes(meta),
         })
 
     index.sort(key=lambda e: (e["date"], e["id"]), reverse=True)
     out = {
         "schema_version": INDEX_SCHEMA_VERSION,
-        "updated": _latest_patch_date(data_dir),
+        "updated": _latest_patch_date(data_dir, patches=list(loaded.values())),
         "patches": index,
     }
     with open(data_dir / "patches_index.json", "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
 
 
-def _latest_patch_date(data_dir: pathlib.Path) -> str:
+def _latest_patch_date(data_dir: pathlib.Path, patches: list[dict] | None = None) -> str:
     """Deterministic freshness marker: the newest patch date in the archive."""
     latest = "2016-05-01"
+    if patches is not None:
+        for data in patches:
+            if data.get("date", "") > latest:
+                latest = data["date"]
+        return f"{latest}T00:00:00Z"
     for site in ("en", "cn"):
         for patch_file in (data_dir / "patches" / site).glob("*.json"):
             try:
