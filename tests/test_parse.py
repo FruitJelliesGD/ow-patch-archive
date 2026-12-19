@@ -397,6 +397,52 @@ def test_en_section_dev_captured():
     assert hero_updates.dev and hero_updates.dev.startswith("Several underutilized perks")
 
 
+def test_dev_only_section_does_not_duplicate_title_or_comment_into_description():
+    """Official generic sections can contain only a heading plus a direct
+    developer-comment box. The old whole-section fallback copied both into
+    `description`, so the page rendered the developer comment twice (once as
+    body text and again as an italic dev note). Dedicated fields are enough."""
+    from ow2_patch.parse import _parse_section
+
+    patches = load("en_2026_12_18.html", "en")
+    sec = patches[0].sections[0]
+    assert sec.title == "6v6 Hero Updates"
+    assert sec.description is None
+    assert sec.dev and sec.dev.startswith("Developer Comments:")
+    assert patches[0].sections[4].description is None  # 5v5 note exists only as dev
+
+    fragment = (
+        '<div class="PatchNotes-section PatchNotes-section-generic_update">'
+        '<h4 class="PatchNotes-sectionTitle">Hero Updates</h4>'
+        '<div class="PatchNotes-dev"><p>Developer Comments: first.</p>'
+        '<p>Second paragraph.</p></div>'
+        '<div class="PatchNotes-update PatchNotes-section-generic_update"></div></div>'
+    )
+    synthetic = _parse_section(fragment, "en")
+    assert synthetic.description is None
+    assert synthetic.dev == "Developer Comments: first. Second paragraph."
+
+
+def test_section_fallback_keeps_unknown_content_but_drops_heading_and_dev():
+    from ow2_patch.parse import _parse_section
+
+    fragment = (
+        '<div class="PatchNotes-section PatchNotes-section-generic_update">'
+        '<h4 class="PatchNotes-sectionTitle">6v6 Hero Updates</h4>'
+        '<div class="PatchNotes-dev"><p>Developer Comments: comment.</p></div>'
+        '<div class="PatchNotes-unknown"><p>Unrecognised note stays.</p></div></div>'
+    )
+    sec = _parse_section(fragment, "en")
+    assert sec.title == "6v6 Hero Updates"
+    assert sec.dev == "Developer Comments: comment."
+    assert sec.description == "Unrecognised note stays."
+    assert "Developer Comments" not in (sec.description or "")
+    assert "6v6 Hero Updates" not in (sec.description or "")
+
+    empty = '<div class="PatchNotes-section"><h4 class="PatchNotes-sectionTitle">HERO UPDATES</h4></div>'
+    assert _parse_section(empty, "en").description is None
+
+
 def test_en_stadium_items_structured():
     patches = load("en_2026_08_11.html", "en")
     dva = next(h for s in patches[0].sections for h in s.heroes if h.name_en == "D.Va")

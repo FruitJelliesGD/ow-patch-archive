@@ -211,6 +211,11 @@ def _compare_patch(src: dict, out: dict) -> None:
         assert (b.get("title") is None) == (a.get("title") is None), f"{sw}: title nullability changed"
         if a.get("title"):
             _assert_localized(_source_text(a.get("title")), _text(b.get("title")), f"{sw}.title", allow_english_equal=True)
+        # Translation must not carry a field the source no longer has (e.g. a
+        # removed duplicated description for a developer-comment-only section).
+        assert bool(b.get("description")) == bool(a.get("description")), (
+            f"{sw}: description presence changed")
+        assert bool(b.get("dev")) == bool(a.get("dev")), f"{sw}: dev presence changed"
         if a.get("description"):
             _assert_localized(a["description"], b.get("description", ""), f"{sw}.description")
         if a.get("dev"):

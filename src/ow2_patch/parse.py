@@ -327,8 +327,29 @@ def _parse_section(fragment: str, site: str) -> Section:
             section.blocks.append(block)
 
     if not section.heroes and not section.blocks and not section.maps and section.description is None:
-        section.description = _rich_text(soup) or None
+        section.description = _section_fallback_text(soup)
     return section
+
+
+def _section_fallback_text(soup: BeautifulSoup) -> str | None:
+    """Text for a section with no recognised structured content.
+
+    Keep genuinely unknown body content, but exclude the section heading and a
+    direct developer comment: both already have dedicated fields. Serializing
+    the whole section for a dev-only/empty generic section used to put the
+    heading and the same developer comment into `description` as well, which
+    rendered a duplicated paragraph (often styled as a second italic note).
+    """
+    section = soup.find("div", class_="PatchNotes-section")
+    if section is None:
+        return _rich_text(soup) or None
+    clone = BeautifulSoup(str(section), "lxml")
+    root = clone.find("div", class_="PatchNotes-section") or clone
+    for el in root.find_all(recursive=False):
+        classes = set(el.get("class") or [])
+        if "PatchNotes-sectionTitle" in classes or "PatchNotes-dev" in classes:
+            el.decompose()
+    return _rich_text(clone) or None
 
 
 def _section_dev(soup: BeautifulSoup) -> str | None:
