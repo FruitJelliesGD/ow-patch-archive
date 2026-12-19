@@ -289,7 +289,7 @@ def test_inline_strong_emphasis_boundaries():
 
 
 def test_inline_italic_emphasis_encoded():
-    """<em>/<i> is preserved as *italic* (nested with bold when needed), so
+    """<em>/<i> is preserved as _italic_ (nested with bold when needed), so
     official formatting survives parsing, Markdown export and web rendering."""
     from bs4 import BeautifulSoup
 
@@ -298,14 +298,16 @@ def test_inline_italic_emphasis_encoded():
     def inline(html):
         return _inline_text(BeautifulSoup(f"<p>{html}</p>", "lxml").find("p"))
 
-    assert inline("<em>italic</em> text") == "*italic* text"
-    assert inline("<i>italic</i> text") == "*italic* text"
-    assert inline("pre <em>middle</em> post") == "pre *middle* post"
-    assert inline("<em><strong>both</strong></em>") == "***both***"
-    assert inline("<strong><em>both</em></strong>") == "***both***"
-    assert inline("<strong>a <em>nested</em> b</strong>") == "**a *nested* b**"
-    assert inline("<em> text </em>") == "*text*"  # spaces belong outside markers
+    assert inline("<em>italic</em> text") == "_italic_ text"
+    assert inline("<i>italic</i> text") == "_italic_ text"
+    assert inline("pre <em>middle</em> post") == "pre _middle_ post"
+    assert inline("<em><strong>both</strong></em>") == "_**both**_"
+    assert inline("<strong><em>both</em></strong>") == "**_both_**"
+    assert inline("<strong>a <em>nested</em> b</strong>") == "**a _nested_ b**"
+    assert inline("<em> text </em>") == "_text_"  # spaces belong outside markers
     assert inline("2 * 3 * 4") == "2 * 3 * 4"  # literal arithmetic untouched
+    # Adjacent spans keep distinct markers (no merged **** run to guess at).
+    assert inline("<strong><em>Heading</em></strong><em>: rest</em>") == "**_Heading_**_: rest_"
 
 
 def test_en_2026_12_18_italic_junker_queen_change_preserved():
@@ -323,7 +325,7 @@ def test_en_2026_12_18_italic_junker_queen_change_preserved():
     heroic = last.heroes[0]
     carnage = next(a for a in heroic.abilities if a.name_en == "Carnage")
     assert [c.text_en for c in carnage.changes] == [
-        "*Cooldown increased from 7 to 9 seconds.*"]
+        "_Cooldown increased from 7 to 9 seconds._"]
     # the marker must not interfere with numeric extraction
     assert (carnage.changes[0].before, carnage.changes[0].after) == (7, 9)
     # the same change in the earlier 6v6 block is plain, so stays unmarked

@@ -97,6 +97,10 @@ class Extracted:
 
 
 def extract_change(text: str, site: str) -> Extracted:
+    # Rich-text emphasis is stored as **bold** / _italic_ around the original
+    # wording. Strip those markers for analysis so an underscore marker cannot
+    # become part of a metric key or hide a word boundary.
+    text = text.replace("*", "").replace("_", " ")
     if site == "cn":
         return _extract_cn(text)
     return _extract_en(text)

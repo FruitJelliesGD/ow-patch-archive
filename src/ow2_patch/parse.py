@@ -694,10 +694,11 @@ def _inline_raw(el, in_strong: bool = False, in_italic: bool = False) -> str:
     are preserved here; normalization happens once at the top level).
 
     <strong>/<b> emphasis is encoded as markdown-style **bold**, <em>/<i> as
-    *italic*, <a href> as [text](url) and <img> as ![alt](src) (https only)
+    _italic_, <a href> as [text](url) and <img> as ![alt](src) (https only)
     so the web renderer and the markdown archive can both restore them.
     Nested emphasis of the same kind keeps only one pair of markers; bold and
-    italic can nest (e.g. ***both***).
+    italic use distinct characters so they can nest and touch unambiguously
+    (e.g. **_both_**, _**both**_).
     """
     wrap_strong = isinstance(el, Tag) and el.name in ("strong", "b") and not in_strong
     wrap_italic = isinstance(el, Tag) and el.name in ("em", "i") and not in_italic
@@ -742,7 +743,7 @@ def _inline_raw(el, in_strong: bool = False, in_italic: bool = False) -> str:
         if core:
             start = len(text) - len(text.lstrip())
             end = len(text.rstrip())
-            text = text[:start] + "*" + text[start:end] + "*" + text[end:]
+            text = text[:start] + "_" + text[start:end] + "_" + text[end:]
     return text
 
 

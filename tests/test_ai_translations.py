@@ -244,6 +244,33 @@ def _ai_files() -> dict[str, dict]:
     return files
 
 
+def _localized_text_pairs(src: dict, out: dict):
+    """Yield (location, source text, target text) for every translated field."""
+    for si, (a, b) in enumerate(zip(src.get("sections") or [], out.get("sections") or [])):
+        for key in ("description", "dev"):
+            yield f"sections[{si}].{key}", _source_text(a.get(key)), _text(b.get(key))
+        for bi, (x, y) in enumerate(zip(a.get("blocks") or [], b.get("blocks") or [])):
+            for key in ("title", "body", "dev"):
+                yield f"sections[{si}].blocks[{bi}].{key}", _source_text(x.get(key)), _text(y.get(key))
+        for hi, (h, i) in enumerate(zip(a.get("heroes") or [], b.get("heroes") or [])):
+            yield f"sections[{si}].heroes[{hi}].dev_note", _source_text(h.get("dev_note")), _text(i.get("dev_note"))
+            for gi, (x, y) in enumerate(zip(h.get("general") or [], i.get("general") or [])):
+                yield f"sections[{si}].heroes[{hi}].general[{gi}]", _source_text(x), _text(y)
+            for pi, (x, y) in enumerate(zip(h.get("perks") or [], i.get("perks") or [])):
+                for li, (l, o) in enumerate(zip(x.get("lines_en") or [], y.get("lines_cn") or [])):
+                    yield f"sections[{si}].heroes[{hi}].perks[{pi}].lines[{li}]", _source_text(l), _text(o)
+            for ii, (x, y) in enumerate(zip(h.get("stadium_items") or [], i.get("stadium_items") or [])):
+                for li, (l, o) in enumerate(zip(x.get("lines_en") or [], y.get("lines_cn") or [])):
+                    yield f"sections[{si}].heroes[{hi}].stadium_items[{ii}].lines[{li}]", _source_text(l), _text(o)
+            for ai, (x, y) in enumerate(zip(h.get("abilities") or [], i.get("abilities") or [])):
+                for ci, (c, d) in enumerate(zip(x.get("changes") or [], y.get("changes") or [])):
+                    yield f"sections[{si}].heroes[{hi}].abilities[{ai}].changes[{ci}]", _source_text(c), _text(d)
+
+
+def _emphasis_runs(text: str, marker: str) -> list[int]:
+    return sorted((m.end() - m.start() for m in re.finditer(re.escape(marker) + "+", text)), reverse=True)
+
+
 def test_ai_index_and_files():
     files = _ai_files()
     index = _load(AI_DIR / "index.json")
@@ -262,6 +289,20 @@ def test_ai_patches_mirror_sources_and_are_localized():
     for source_id, out in files.items():
         src = _load(_source_id(source_id))
         _compare_patch(src, out)
+
+
+def test_ai_translations_preserve_source_emphasis():
+    """Every AI translation keeps the official emphasis structure: bold uses
+    **, italic uses _, and the same run lengths occur in source and target.
+    Missing italics (e.g. the final 2026-12-18 Junker Queen line) fail here."""
+    for source_id, out in _ai_files().items():
+        src = _load(_source_id(source_id))
+        for where, source_text, target_text in _localized_text_pairs(src, out):
+            for marker in ("*", "_"):
+                assert _emphasis_runs(source_text, marker) == _emphasis_runs(target_text, marker), (
+                    f"{source_id} {where}: {marker} emphasis markers changed",
+                    _emphasis_runs(source_text, marker), _emphasis_runs(target_text, marker),
+                )
 
 
 def test_ai_translations_do_not_leak_into_official_indexes():

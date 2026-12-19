@@ -67,7 +67,7 @@
    "blocks": [
     {
      "title": "New Workshop Features",
-     "body": "- Custom Game Maps:\n\n  - Workshop Chamber\n  - Workshop Island\n  - Workshop Expanse\n- Script Diagnostics Panel\n- Subroutines\n\n  - *Developer Comments: We’ve added the ability for rules to call subroutines (which are rules with a Subroutine event type) using the new Call Subroutine action. When a subroutine is called, execution is temporarily shifted to another rule while keeping contextual values such as Event Player, Attacker, and Victim the same. When the subroutine rule finishes or aborts, the original rule picks up where it left off. Subroutines may call other subroutines or even themselves, though we enforce a maximum depth of 1024 calls. Waits are allowed in subroutines, and if such a Wait is ever interrupted (and the interruption isn’t being ignored by the Wait), the entire call stack is aborted, and the original rule is restarted or aborted.*\n  - *Subroutine rules may also be started in parallel using the Start Rule action. Unlike with the Call Subroutine action, the original rule continues execution immediately, and the subroutine rule executes on its own some time later (either on the same frame if below the original rule or on the next frame if above). As with Call Subroutine, contextual values such as Event Player, Attacker, and Victim are copied over to the subroutine rule.*\n  - *Subroutine names can be added and modified using a new button at the top of the editor.*",
+     "body": "- Custom Game Maps:\n\n  - Workshop Chamber\n  - Workshop Island\n  - Workshop Expanse\n- Script Diagnostics Panel\n- Subroutines\n\n  - _Developer Comments: We’ve added the ability for rules to call subroutines (which are rules with a Subroutine event type) using the new Call Subroutine action. When a subroutine is called, execution is temporarily shifted to another rule while keeping contextual values such as Event Player, Attacker, and Victim the same. When the subroutine rule finishes or aborts, the original rule picks up where it left off. Subroutines may call other subroutines or even themselves, though we enforce a maximum depth of 1024 calls. Waits are allowed in subroutines, and if such a Wait is ever interrupted (and the interruption isn’t being ignored by the Wait), the entire call stack is aborted, and the original rule is restarted or aborted._\n  - _Subroutine rules may also be started in parallel using the Start Rule action. Unlike with the Call Subroutine action, the original rule continues execution immediately, and the subroutine rule executes on its own some time later (either on the same frame if below the original rule or on the next frame if above). As with Call Subroutine, contextual values such as Event Player, Attacker, and Victim are copied over to the subroutine rule._\n  - _Subroutine names can be added and modified using a new button at the top of the editor._",
      "dev": null
     },
     {
@@ -131,5 +131,5 @@
   }
  ],
  "raw_text": null,
- "hash": "sha256:ad80d92441b9c1e02a4ffcf6da29478a7e3e7637d146ad09b964ec01637d9d68"
+ "hash": "sha256:529bc29df952fe172a571e505321a7f29f784988aa76d1e129572f1d469a1d19"
 }

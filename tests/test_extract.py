@@ -54,6 +54,15 @@ def test_no_match_leaves_original_fields_null():
     assert r2.metric is None
 
 
+def test_extract_ignores_emphasis_markers():
+    """Italic markers around a whole change (often shared 5v5/6v6 lines)
+    must not leak into metric keys or suppress numeric extraction."""
+    r = extract_change("_Cooldown increased from 7 to 9 seconds._", "en")
+    assert (r.before, r.after, r.by, r.metric, r.unit) == (7, 9, 2, "cooldown", "s")
+    rc = extract_change("_冷却时间从7秒提高至9秒。_", "cn")
+    assert (rc.before, rc.after, rc.metric, rc.unit) == (7, 9, "cooldown", "s")
+
+
 def test_apply_extraction_updates_dict_but_keeps_text():
     change = {"text_en": "Damage increased from 60 to 65.", "before": None, "after": None}
     apply_extraction(change)

@@ -133,13 +133,21 @@ const run = new Function(
   };
   try {
     // Parser-encoded inline emphasis: italic is restored alongside bold, nested
-    // pairs resolve, literal arithmetic asterisks stay untouched, and text is
+    // pairs resolve, literal arithmetic markers stay untouched, and text is
     // still escaped before markup is injected.
-    results.emphasisItalic = inlineEmphasis("Cooldown *increased* now") === "Cooldown <em>increased</em> now";
-    results.emphasisBoth = inlineEmphasis("***both***") === "<em><strong>both</strong></em>";
-    results.emphasisNested = inlineEmphasis("**a *nested* b**") === "<strong>a <em>nested</em> b</strong>";
-    results.emphasisLiteral = inlineEmphasis("2 * 3 * 4") === "2 * 3 * 4";
-    results.emphasisEscaped = inlineHtml("*x* <script>") === "<em>x</em> &lt;script&gt;";
+    results.emphasisItalic = inlineEmphasis("Cooldown _increased_ now") === "Cooldown <em>increased</em> now";
+    results.emphasisBoth = inlineEmphasis("**_both_**") === "<strong><em>both</em></strong>";
+    results.emphasisNested = inlineEmphasis("**a _nested_ b**") === "<strong>a <em>nested</em> b</strong>";
+    results.emphasisAdjacent = inlineEmphasis("**_Heading_**_: rest_") === "<strong><em>Heading</em></strong><em>: rest</em>";
+    results.emphasisLiteral = inlineEmphasis("2 * 3 * 4 and a _ b _ c") === "2 * 3 * 4 and a _ b _ c";
+    results.emphasisUrlSafe = inlineEmphasis("[list](https://x.test/a_b_c)") === "[list](https://x.test/a_b_c)";
+    results.emphasisEscaped = inlineHtml("_x_ <script>") === "<em>x</em> &lt;script&gt;";
+    const richHost = document.createElement("div");
+    renderRich(richHost, "- **_Heading_**_:\\n\\nBody text continues.\\n\\nfinal_");
+    results.emphasisAcrossBlocks =
+      richHost.children[0].children[0].innerHTML === "<strong><em>Heading</em></strong><em>:</em>" &&
+      richHost.children[1].innerHTML === "<em>Body text continues.</em>" &&
+      richHost.children[2].innerHTML === "<em>final</em>";
     await initIndex();
     let patchEntries = 0;
     for (const year of document.getElementById("patch-list").children) {
@@ -797,7 +805,10 @@ const run = new Function(
     if (!results.emphasisItalic) fail.push("italic emphasis marker not rendered");
     if (!results.emphasisBoth) fail.push("nested bold+italic emphasis not rendered");
     if (!results.emphasisNested) fail.push("italic nested inside bold not rendered");
+    if (!results.emphasisAdjacent) fail.push("adjacent bold+italic spans not rendered");
     if (!results.emphasisLiteral) fail.push("literal arithmetic asterisks changed");
+    if (!results.emphasisUrlSafe) fail.push("underscore italic matched a link URL");
+    if (!results.emphasisAcrossBlocks) fail.push("italic emphasis spanning paragraphs not rendered");
     if (!results.emphasisEscaped) fail.push("emphasis rendering broke HTML escaping");
     if (results.heroEntryCards !== EXPECT.heroEntryCards) fail.push("hero entry cards=" + results.heroEntryCards + " expected=" + EXPECT.heroEntryCards);
     if (results.langButtons !== 2) fail.push("langButtons=" + results.langButtons);

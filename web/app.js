@@ -221,17 +221,26 @@ function numberify(html) {
 }
 
 function inlineEmphasis(html) {
-  // Parser-encoded **bold** / *italic* markers -> <strong>/<em>; runs on
-  // already-escaped HTML. Repeating (bounded) handles outer bold around
-  // italic and ***both*** markers. Requiring non-space content keeps literal
-  // arithmetic like "2 * 3 * 4" untouched.
+  // Parser-encoded **bold** / _italic_ markers -> <strong>/<em>; runs on
+  // already-escaped HTML. Bold and italic use different characters, so
+  // adjacent spans (e.g. **_heading_** followed by _italic_) stay unambiguous.
+  // The bounded loop resolves nested pairs and adjacent _a__b_ spans. Link
+  // targets are hidden during the pass so underscores in URLs are never
+  // mistaken for emphasis. Requiring non-space content keeps literal markup
+  // like "a _ b _ c" untouched.
   let out = String(html);
+  const urls = [];
+  out = out.replace(/(!?\[[^\]]*\]\()([^)]+)(\))/g, (m, pre, url, post) => {
+    urls.push(url);
+    return pre + "\u0001" + (urls.length - 1) + "\u0001" + post;
+  });
   for (let i = 0; i < 8; i++) {
     const prev = out;
     out = out.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
-    out = out.replace(/(^|[^*])\*(?!\s)([^*]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
+    out = out.replace(/(^|[^_])_(?!\s)([^_]*?[^\s_])_/g, "$1<em>$2</em>");
     if (out === prev) break;
   }
+  out = out.replace(/\u0001(\d+)\u0001/g, (m, i) => urls[Number(i)]);
   return out;
 }
 
@@ -252,7 +261,7 @@ function media(html) {
   });
 }
 
-// shared post-escape chain: **bold**/*italic* -> <strong>/<em>,
+// shared post-escape chain: **bold**/_italic_ -> <strong>/<em>,
 // [text](url)/![alt](src) -> <a>/<img>, "N → N" -> .num
 function postProcess(html) {
   return numberify(media(inlineEmphasis(html)));
@@ -296,14 +305,30 @@ function nameMatch(name, text) {
 // text fragment is escaped; the parser never emits raw HTML.
 function renderRich(el, text) {
   const paras = String(text == null ? "" : text).split(/\n{2,}/);
+  // Official legacy HTML can wrap several paragraphs in one <em>; the parser
+  // serialises that as _italic_ markers spanning blank-line blocks. Since
+  // each block renders independently, close the marker after the opening
+  // block and reopen it for each continuation block (the HTML stays nested
+  // per block and the visible text is unchanged). Only underscore italic
+  // markers span blocks in the archive; bold markers are always in-block.
+  let italicOpen = false;
   for (const para of paras) {
     const trimmed = para.trim();
     if (!trimmed) continue;
-    if (/^- /.test(trimmed)) {
-      el.appendChild(renderList(trimmed));
+    const reopen = italicOpen;
+    const closes = italicOpen !== ((trimmed.match(/_/g) || []).length % 2 === 1);
+    let marked = trimmed;
+    if (trimmed.startsWith("- ")) {
+      marked = "- " + (reopen ? "_" : "") + trimmed.slice(2) + (closes ? "_" : "");
+    } else {
+      marked = (reopen ? "_" : "") + trimmed + (closes ? "_" : "");
+    }
+    italicOpen = closes;
+    if (/^- /.test(marked)) {
+      el.appendChild(renderList(marked));
     } else {
       const p = document.createElement("p");
-      p.innerHTML = postProcess(esc(trimmed).replace(/\n/g, "<br>"));
+      p.innerHTML = postProcess(esc(marked).replace(/\n/g, "<br>"));
       el.appendChild(p);
     }
   }
@@ -2653,4 +2678,12 @@ if (pageName && PAGE_INIT[pageName]) {
   // Progressive enhancement: only install the router when the platform can
   // actually fetch and swap a shell (the smoke DOM shim cannot).
   installSpaRouter();
+  // Content-index anchors (#hero-5-0, #sec-3, …) are created asynchronously
+  // after the initial render. The browser's native fragment scroll happens
+  // too early on a cold load, so apply it once the first view is ready.
+  if (typeof location !== "undefined" && location.hash) {
+    activeRender.then(() => {
+      if (location.hash) afterFrame(() => scrollToHash(location.hash));
+    });
+  }
 }
