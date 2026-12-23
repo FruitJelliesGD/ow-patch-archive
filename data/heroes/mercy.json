@@ -7,6 +7,27 @@
  "role": "support",
  "timeline": [
   {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "caduceus-staff",
+   "ability_en": "Caduceus Staff",
+   "ability_cn": "天使之杖",
+   "text_en": null,
+   "text_cn": "伤害强化从30%降低至25%。",
+   "before": 30.0,
+   "after": 25.0,
+   "by": -5.0,
+   "by_pct": null,
+   "metric": "damage",
+   "unit": "pct"
+  },
+  {
    "patch": "cn-2026-12-09-1",
    "date": "2026-12-09",
    "site": "cn",
@@ -5823,6 +5844,16 @@
   }
  ],
  "values": {
+  "caduceus-staff:damage": [
+   {
+    "date": "2026-06-17",
+    "value": 25.0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 25.0
+   }
+  ],
   "perk:winged-reach:范围加成": [
    {
     "date": "2026-12-09",
@@ -5889,12 +5920,6 @@
    {
     "date": "2026-12-08",
     "value": 200.0
-   }
-  ],
-  "caduceus-staff:damage": [
-   {
-    "date": "2026-06-17",
-    "value": 25.0
    }
   ],
   "attr:base_stat:damage": [

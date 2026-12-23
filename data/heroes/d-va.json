@@ -7,6 +7,65 @@
  "role": "tank",
  "timeline": [
   {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "ability",
+   "dimension": "weapon",
+   "mode": "standard",
+   "ability_slug": "fusion-cannons",
+   "ability_en": "Fusion Cannons",
+   "ability_cn": "聚变机炮",
+   "text_en": null,
+   "text_cn": "每枚弹丸伤害从2点降低至1.8点。",
+   "before": 2.0,
+   "after": 1.8,
+   "by": -0.2,
+   "by_pct": null,
+   "metric": "每枚弹丸伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "机甲基础生命值从350点降低至325点。 总生命值从600点降低至575点。",
+   "before": 350.0,
+   "after": 325.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "机甲基础生命值",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "总生命值从600点降低至575点。",
+   "before": 600.0,
+   "after": 575.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "总生命值",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-18-1",
    "date": "2026-12-18",
    "site": "en",
@@ -6577,6 +6636,28 @@
   }
  ],
  "values": {
+  "fusion-cannons:每枚弹丸伤害": [
+   {
+    "date": "2026-12-19",
+    "value": 1.8
+   }
+  ],
+  "attr:health:机甲基础生命值": [
+   {
+    "date": "2026-12-19",
+    "value": 325.0
+   }
+  ],
+  "attr:health:总生命值": [
+   {
+    "date": "2026-02-11",
+    "value": 550.0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 575.0
+   }
+  ],
   "fusion-cannons:damage": [
    {
     "date": "2026-12-18",
@@ -6747,12 +6828,6 @@
    {
     "date": "2026-03-11",
     "value": 4.0
-   }
-  ],
-  "attr:health:总生命值": [
-   {
-    "date": "2026-02-11",
-    "value": 550.0
    }
   ],
   "attr:health:base health": [

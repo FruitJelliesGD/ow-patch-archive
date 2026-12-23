@@ -1,0 +1,847 @@
+{
+ "id": "cn-2026-12-19-1",
+ "site": "cn",
+ "date": "2026-12-19",
+ "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+ "title": "《守望先锋》补丁说明——2026年12月19日",
+ "seq": 1,
+ "sections": [
+  {
+   "type": "generic_update",
+   "title": "6v6英雄更新",
+   "role": null,
+   "description": null,
+   "dev": "设计师观点：第6赛季下调生命池后，部分英雄技能中的特定机制需进一步调整。本次改动正是针对这些内容进行优化，使其更符合此次生命池调整的预期目标。 本次补丁主要针对个别英雄进行调整，同时我们也在持续评估6v6模式的整体改动，为未来的更新做准备。我们会继续关注英雄的表现和玩家反馈，作为未来制定平衡调整方案的依据。",
+   "heroes": [],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "重装",
+   "role": "tank",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "d-va",
+     "name_en": "D.Va",
+     "name_cn": "D.Va",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181875462_93d5c2c2fb.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": null,
+       "text_cn": "机甲基础生命值从350点降低至325点。 总生命值从600点降低至575点。",
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 350.0,
+       "after": 325.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "机甲基础生命值",
+       "unit": "hp"
+      },
+      {
+       "text_en": null,
+       "text_cn": "总生命值从600点降低至575点。",
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 600.0,
+       "after": 575.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "总生命值",
+       "unit": "hp"
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Fusion Cannons",
+       "name_cn": "聚变机炮",
+       "slug": "fusion-cannons",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181877000_5a93aa425b.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "每枚弹丸伤害从2点降低至1.8点。",
+         "before": 2.0,
+         "after": 1.8,
+         "by": -0.2,
+         "by_pct": null,
+         "metric": "每枚弹丸伤害",
+         "raw_metric": "每枚弹丸伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "domina",
+     "name_en": "Domina",
+     "name_cn": "金驭",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260714/1784025798503_49b4d1bea0.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": null,
+       "text_cn": "护盾生命值从325点提高至350点。 总生命值从425点提高至450点。",
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 325.0,
+       "after": 350.0,
+       "by": 25.0,
+       "by_pct": null,
+       "metric": "shield",
+       "unit": "hp"
+      },
+      {
+       "text_en": null,
+       "text_cn": "总生命值从425点提高至450点。",
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 425.0,
+       "after": 450.0,
+       "by": 25.0,
+       "by_pct": null,
+       "metric": "总生命值",
+       "unit": "hp"
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Barrier Array",
+       "name_cn": "屏障阵列",
+       "slug": "barrier-array",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772182082007_ec9c9f909c.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "每块屏障面板的生命值从225点降低至200点。",
+         "before": 225.0,
+         "after": 200.0,
+         "by": -25.0,
+         "by_pct": null,
+         "metric": "每块屏障面板的生命值",
+         "raw_metric": "每块屏障面板的生命值",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "doomfist",
+     "name_en": "Doomfist",
+     "name_cn": "末日铁拳",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181886269_aad4b54751.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Hand Cannon",
+       "name_cn": "手炮",
+       "slug": "hand-cannon",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181888401_b5550492a7.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "每枚弹丸伤害从5点降低至4.5点。",
+         "before": 5.0,
+         "after": 4.5,
+         "by": -0.5,
+         "by_pct": null,
+         "metric": "每枚弹丸伤害",
+         "raw_metric": "每枚弹丸伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "junker-queen",
+     "name_en": "Junker Queen",
+     "name_cn": "渣客女王",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181920282_19c6067f8b.png",
+     "dev_note": "设计师观点：在调整生命值和血斩的冷却时间后，“渣客女王”在所有模式中的强度都超出了预期。我们将在5v5和6v6模式中撤销此前对血斩冷却时间的缩短，同时小幅降低6v6模式下散弹枪的伤害，以此进一步平衡“渣客女王”在该模式中的战斗效率。",
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Scattergun",
+       "name_cn": "散弹枪",
+       "slug": "scattergun",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181982051_bdb32ee4ad.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "每枚弹丸伤害从8点降低至7.5点。",
+         "before": 8.0,
+         "after": 7.5,
+         "by": -0.5,
+         "by_pct": null,
+         "metric": "每枚弹丸伤害",
+         "raw_metric": "每枚弹丸伤害",
+         "unit": "hp"
+        }
+       ]
+      },
+      {
+       "name_en": "Carnage",
+       "name_cn": "血斩",
+       "slug": "carnage",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181982519_e43a417e6e.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "冷却时间从7秒延长至9秒。",
+         "before": 7.0,
+         "after": 9.0,
+         "by": 2.0,
+         "by_pct": null,
+         "metric": "cooldown",
+         "raw_metric": "冷却时间",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "reinhardt",
+     "name_en": "Reinhardt",
+     "name_cn": "莱因哈特",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181830212_ba8af4658a.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Barrier Field",
+       "name_cn": "屏障力场",
+       "slug": "barrier-field",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181832397_1a58378faf.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "恢复速度从180降低至150。",
+         "before": 180.0,
+         "after": 150.0,
+         "by": -30.0,
+         "by_pct": null,
+         "metric": "恢复速度",
+         "raw_metric": "恢复速度",
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "roadhog",
+     "name_en": "Roadhog",
+     "name_cn": "路霸",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181856976_9274245186.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Take a Breather",
+       "name_cn": "呼吸器",
+       "slug": "take-a-breather",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181859811_8955fa5ffe.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "资源消耗速度从50降低至33。",
+         "before": 50.0,
+         "after": 33.0,
+         "by": -17.0,
+         "by_pct": null,
+         "metric": "资源消耗速度",
+         "raw_metric": "资源消耗速度",
+         "unit": null
+        },
+        {
+         "text_en": null,
+         "text_cn": "总治疗量从400点降低至350点。",
+         "before": 400.0,
+         "after": 350.0,
+         "by": -50.0,
+         "by_pct": null,
+         "metric": "总治疗量",
+         "raw_metric": "总治疗量",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "输出",
+   "role": "damage",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "anran",
+     "name_en": "Anran",
+     "name_cn": "安燃",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260714/1784025803200_c00e48ee1a.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Fan the Flames",
+       "name_cn": "煽火风",
+       "slug": "fan-the-flames",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772182090048_a672fb521d.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "命中伤害从5点提高至5.5点。",
+         "before": 5.0,
+         "after": 5.5,
+         "by": 0.5,
+         "by_pct": null,
+         "metric": "命中伤害",
+         "raw_metric": "命中伤害",
+         "unit": "hp"
+        }
+       ]
+      },
+      {
+       "name_en": "Dancing Blaze",
+       "name_cn": "熠闪舞",
+       "slug": "dancing-blaze",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772182090886_25ec720475.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "后续每次击中的治疗量从15点提高至20点。",
+         "before": 15.0,
+         "after": 20.0,
+         "by": 5.0,
+         "by_pct": null,
+         "metric": "后续每次击中的治疗量",
+         "raw_metric": "后续每次击中的治疗量",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "ashe",
+     "name_en": "Ashe",
+     "name_cn": "艾什",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181908080_b8eccf60a4.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Dynamite",
+       "name_cn": "延时雷管",
+       "slug": "dynamite",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181909142_d9d78e97b0.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "持续伤害从100点降低至90点。",
+         "before": 100.0,
+         "after": 90.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "持续伤害",
+         "raw_metric": "持续伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "bastion",
+     "name_en": "Bastion",
+     "name_cn": "堡垒",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181843299_031ab19f12.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Configuration: Assault",
+       "name_cn": "强攻模式",
+       "slug": "configuration-assault",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181844763_c84e7a8a72.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害从12点降低至11点。",
+         "before": 12.0,
+         "after": 11.0,
+         "by": -1.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "junkrat",
+     "name_en": "Junkrat",
+     "name_cn": "狂鼠",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181864165_f33e49b3ac.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Frag Launcher",
+       "name_cn": "榴弹发射器",
+       "slug": "frag-launcher",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181864529_6630022c4d.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "爆炸伤害从80点降低至70点。",
+         "before": 80.0,
+         "after": 70.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "爆炸伤害",
+         "raw_metric": "爆炸伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "pharah",
+     "name_en": "Pharah",
+     "name_cn": "法老之鹰",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181834049_c840614223.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Rocket Launcher",
+       "name_cn": "火箭发射器",
+       "slug": "rocket-launcher",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181835656_88d2c4f327.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "爆炸伤害从80点降低至70点。",
+         "before": 80.0,
+         "after": 70.0,
+         "by": -10.0,
+         "by_pct": null,
+         "metric": "爆炸伤害",
+         "raw_metric": "爆炸伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "sierra",
+     "name_en": "Sierra",
+     "name_cn": "西拉",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260512/1778572561442_284644e2ea.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Helix Rifle",
+       "name_cn": "螺旋步枪",
+       "slug": "helix-rifle",
+       "icon": "https://ld5.res.netease.com/images/20260417/1776392665670_768d9372d6.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害从7.5点提高至8点。",
+         "before": 7.5,
+         "after": 8.0,
+         "by": 0.5,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "torbjorn",
+     "name_en": "Torbjorn",
+     "name_cn": "托比昂",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181826724_c8fa9d2c9b.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Rivet Gun",
+       "name_cn": "铆钉枪",
+       "slug": "rivet-gun",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181828160_0bf7ac38a0.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "主要攻击模式伤害从70点降低至65点。",
+         "before": 70.0,
+         "after": 65.0,
+         "by": -5.0,
+         "by_pct": null,
+         "metric": "主要攻击模式伤害",
+         "raw_metric": "主要攻击模式伤害",
+         "unit": "hp"
+        }
+       ]
+      },
+      {
+       "name_en": "Deploy Turret",
+       "name_cn": "部署炮台",
+       "slug": "deploy-turret",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181827073_f015838829.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害从12点降低至11点。",
+         "before": 12.0,
+         "after": 11.0,
+         "by": -1.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "tracer",
+     "name_en": "Tracer",
+     "name_cn": "猎空",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181817549_46312f1de6.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Pulse Pistols",
+       "name_cn": "脉冲双枪",
+       "slug": "pulse-pistols",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181819218_30545698e0.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害从5.75点降低至5.5点。",
+         "before": 5.75,
+         "after": 5.5,
+         "by": -0.25,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "widowmaker",
+     "name_en": "Widowmaker",
+     "name_cn": "黑百合",
+     "role": "damage",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181840092_86814e5509.png",
+     "dev_note": null,
+     "general": [
+      {
+       "text_en": null,
+       "text_cn": "基础生命值从200点降低至175点。",
+       "subject": "health",
+       "dimension": "hero_attr",
+       "before": 200.0,
+       "after": 175.0,
+       "by": -25.0,
+       "by_pct": null,
+       "metric": "health",
+       "unit": "hp"
+      }
+     ],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Venom Mine",
+       "name_cn": "剧毒诡雷",
+       "slug": "venom-mine",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181841290_c7a192412a.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "总伤害从125点降低至100点。",
+         "before": 125.0,
+         "after": 100.0,
+         "by": -25.0,
+         "by_pct": null,
+         "metric": "总伤害",
+         "raw_metric": "总伤害",
+         "unit": "hp"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "支援",
+   "role": "support",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "juno",
+     "name_en": "Juno",
+     "name_cn": "朱诺",
+     "role": "support",
+     "icon": "https://ld5.res.netease.com/images/20260714/1784025794141_068db4322c.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Orbital Ray",
+       "name_cn": "轨道射线",
+       "slug": "orbital-ray",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772182014109_9cb8bf822d.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害强化从30%降低至25%。",
+         "before": 30.0,
+         "after": 25.0,
+         "by": -5.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害强化",
+         "unit": "pct"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "mercy",
+     "name_en": "Mercy",
+     "name_cn": "天使",
+     "role": "support",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181819576_24beb85e6b.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Caduceus Staff",
+       "name_cn": "天使之杖",
+       "slug": "caduceus-staff",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181820049_cf9400c0d9.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "伤害强化从30%降低至25%。",
+         "before": 30.0,
+         "after": 25.0,
+         "by": -5.0,
+         "by_pct": null,
+         "metric": "damage",
+         "raw_metric": "伤害强化",
+         "unit": "pct"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "mizuki",
+     "name_en": "Mizuki",
+     "name_cn": "瑞稀",
+     "role": "support",
+     "icon": "https://ld5.res.netease.com/images/20260714/1784025804477_f690ac5d99.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Healing Kasa",
+       "name_cn": "疗魂斗笠",
+       "slug": "healing-kasa",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772182093291_7716ba1382.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "每次弹跳的治疗量从80/60/40/20点提高至85/65/45/25点。",
+         "before": null,
+         "after": null,
+         "by": null,
+         "by_pct": null,
+         "metric": null,
+         "raw_metric": null,
+         "unit": null
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    },
+    {
+     "slug": "sombra",
+     "name_en": "Sombra",
+     "name_cn": "黑影",
+     "role": "support",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181882380_c352291e83.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Hotfix",
+       "name_cn": "在线修复",
+       "slug": "hotfix",
+       "icon": "https://ld5.res.netease.com/images/20261008/1791460290151_8e3b8cc5f0.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "持续时间从12秒缩短至10秒。",
+         "before": 12.0,
+         "after": 10.0,
+         "by": -2.0,
+         "by_pct": null,
+         "metric": "duration",
+         "raw_metric": "持续时间",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "generic_update",
+   "title": "5v5英雄更新",
+   "role": null,
+   "description": null,
+   "dev": "备注：同时适用于5v5和6v6模式的改动将以斜体标示。",
+   "heroes": [],
+   "blocks": [],
+   "maps": []
+  },
+  {
+   "type": "hero_update",
+   "title": "重装",
+   "role": "tank",
+   "description": null,
+   "dev": null,
+   "heroes": [
+    {
+     "slug": "junker-queen",
+     "name_en": "Junker Queen",
+     "name_cn": "渣客女王",
+     "role": "tank",
+     "icon": "https://ld5.res.netease.com/images/20260227/1772181920282_19c6067f8b.png",
+     "dev_note": null,
+     "general": [],
+     "perks": [],
+     "abilities": [
+      {
+       "name_en": "Carnage",
+       "name_cn": "血斩",
+       "slug": "carnage",
+       "icon": "https://ld5.res.netease.com/images/20260227/1772181982519_e43a417e6e.png",
+       "changes": [
+        {
+         "text_en": null,
+         "text_cn": "_冷却时间从7秒延长至9秒。_",
+         "before": 7.0,
+         "after": 9.0,
+         "by": 2.0,
+         "by_pct": null,
+         "metric": "cooldown",
+         "raw_metric": "冷却时间",
+         "unit": "s"
+        }
+       ]
+      }
+     ],
+     "stadium_items": []
+    }
+   ],
+   "blocks": [],
+   "maps": []
+  }
+ ],
+ "raw_text": null,
+ "hash": "sha256:88d453201977becac79ce9cc6973b291eeda72a6210284a3c2d83be4accc75a5"
+}

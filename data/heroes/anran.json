@@ -7,6 +7,48 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "fan-the-flames",
+   "ability_en": "Fan the Flames",
+   "ability_cn": "煽火风",
+   "text_en": null,
+   "text_cn": "命中伤害从5点提高至5.5点。",
+   "before": 5.0,
+   "after": 5.5,
+   "by": 0.5,
+   "by_pct": null,
+   "metric": "命中伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "dancing-blaze",
+   "ability_en": "Dancing Blaze",
+   "ability_cn": "熠闪舞",
+   "text_en": null,
+   "text_cn": "后续每次击中的治疗量从15点提高至20点。",
+   "before": 15.0,
+   "after": 20.0,
+   "by": 5.0,
+   "by_pct": null,
+   "metric": "后续每次击中的治疗量",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-18-1",
    "date": "2026-12-18",
    "site": "en",
@@ -2270,6 +2312,26 @@
   }
  ],
  "values": {
+  "fan-the-flames:命中伤害": [
+   {
+    "date": "2026-04-15",
+    "value": 6.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 5.0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 5.5
+   }
+  ],
+  "dancing-blaze:后续每次击中的治疗量": [
+   {
+    "date": "2026-12-19",
+    "value": 20.0
+   }
+  ],
   "fan-the-flames:impact damage": [
    {
     "date": "2026-04-14",
@@ -2304,16 +2366,6 @@
    {
     "date": "2026-12-09",
     "value": 1.0
-   }
-  ],
-  "fan-the-flames:命中伤害": [
-   {
-    "date": "2026-04-15",
-    "value": 6.0
-   },
-   {
-    "date": "2026-12-09",
-    "value": 5.0
    }
   ],
   "dancing-blaze:damage": [

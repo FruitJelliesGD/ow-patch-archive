@@ -7,6 +7,46 @@
  "role": "damage",
  "timeline": [
   {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "venom-mine",
+   "ability_en": "Venom Mine",
+   "ability_cn": "剧毒诡雷",
+   "text_en": null,
+   "text_cn": "总伤害从125点降低至100点。",
+   "before": 125.0,
+   "after": 100.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "总伤害",
+   "unit": "hp"
+  },
+  {
+   "patch": "cn-2026-12-19-1",
+   "date": "2026-12-19",
+   "site": "cn",
+   "url": "https://ow.blizzard.cn/news/patch-notes/live/2026/12/",
+   "patch_title": "《守望先锋》补丁说明——2026年12月19日",
+   "kind": "general",
+   "dimension": "hero_attr",
+   "subject": "health",
+   "mode": "standard",
+   "text_en": null,
+   "text_cn": "基础生命值从200点降低至175点。",
+   "before": 200.0,
+   "after": 175.0,
+   "by": -25.0,
+   "by_pct": null,
+   "metric": "health",
+   "unit": "hp"
+  },
+  {
    "patch": "en-2026-12-18-1",
    "date": "2026-12-18",
    "site": "en",
@@ -2363,6 +2403,30 @@
   }
  ],
  "values": {
+  "venom-mine:总伤害": [
+   {
+    "date": "2026-12-19",
+    "value": 100.0
+   }
+  ],
+  "attr:health:health": [
+   {
+    "date": "2024-02-13",
+    "value": 200.0
+   },
+   {
+    "date": "2025-03-26",
+    "value": 225.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 200.0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 175.0
+   }
+  ],
   "venom-mine:total damage": [
    {
     "date": "2026-12-18",
@@ -2389,20 +2453,6 @@
    {
     "date": "2026-12-18",
     "value": 175.0
-   }
-  ],
-  "attr:health:health": [
-   {
-    "date": "2024-02-13",
-    "value": 200.0
-   },
-   {
-    "date": "2025-03-26",
-    "value": 225.0
-   },
-   {
-    "date": "2026-12-09",
-    "value": 200.0
    }
   ],
   "perk:seeker-mine:damage": [
