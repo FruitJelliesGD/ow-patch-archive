@@ -7,6 +7,69 @@
  "role": "tank",
  "timeline": [
   {
+   "patch": "en-2026-12-23-1",
+   "date": "2026-12-23",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026 – Addendum",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "adaptive-shield",
+   "ability_en": "Adaptive Shield",
+   "ability_cn": null,
+   "text_en": "Duration decreased from 7 to 6 seconds.",
+   "text_cn": null,
+   "before": 7.0,
+   "after": 6.0,
+   "by": -1.0,
+   "by_pct": null,
+   "metric": "duration",
+   "unit": "s"
+  },
+  {
+   "patch": "en-2026-12-23-1",
+   "date": "2026-12-23",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026 – Addendum",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "piledriver",
+   "ability_en": "Piledriver",
+   "ability_cn": "重力坠击",
+   "text_en": "Cooldown reduced from 10 to 8 seconds.",
+   "text_cn": null,
+   "before": 10.0,
+   "after": 8.0,
+   "by": -2.0,
+   "by_pct": null,
+   "metric": "cooldown",
+   "unit": "s"
+  },
+  {
+   "patch": "en-2026-12-23-1",
+   "date": "2026-12-23",
+   "site": "en",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12",
+   "patch_title": "Overwatch Retail Patch Notes – December 8, 2026 – Addendum",
+   "kind": "ability",
+   "dimension": "ability",
+   "mode": "standard",
+   "ability_slug": "roll",
+   "ability_en": "Roll",
+   "ability_cn": "动力铁球",
+   "text_en": "Fireball damage decreased from 60 to 50.",
+   "text_cn": null,
+   "before": 60.0,
+   "after": 50.0,
+   "by": -10.0,
+   "by_pct": null,
+   "metric": "fireball damage",
+   "unit": null
+  },
+  {
    "patch": "cn-2026-12-09-1",
    "date": "2026-12-09",
    "site": "cn",
@@ -2986,6 +3049,16 @@
   }
  ],
  "values": {
+  "adaptive-shield:duration": [
+   {
+    "date": "2021-08-05",
+    "value": 9.0
+   },
+   {
+    "date": "2026-12-23",
+    "value": 6.0
+   }
+  ],
   "piledriver:cooldown": [
    {
     "date": "2026-12-08",
@@ -2994,6 +3067,16 @@
    {
     "date": "2026-12-09",
     "value": 7.0
+   },
+   {
+    "date": "2026-12-23",
+    "value": 8.0
+   }
+  ],
+  "roll:fireball damage": [
+   {
+    "date": "2026-12-23",
+    "value": 50.0
    }
   ],
   "perk:adaptive-barrier:最大持续时间": [
@@ -3178,12 +3261,6 @@
    {
     "date": "2021-08-05",
     "value": 0.0
-   }
-  ],
-  "adaptive-shield:duration": [
-   {
-    "date": "2021-08-05",
-    "value": 9.0
    }
   ],
   "adaptive-shield:shield": [
